@@ -2397,7 +2397,7 @@ function login() {
 
   document.getElementById("displayUsername").textContent = username;
 
-  if (username.toLowerCase() === "dinguschan" || username.toLowerCase() === "$xor" || username.toLowerCase() === "lanefiedler-731") {
+  if (username.toLowerCase() === "jordan" || username.toLowerCase() === "$xor" || username.toLowerCase() === "lanefiedler-731") {
     unlockEasterEgg("dev-mode");
   }
 
@@ -5304,8 +5304,8 @@ alt="favicon">
 
                       <div class="footer-card">
                           <h3><i class="fas fa-code"></i> Open Source</h3>
-                          <p>NitroOS is crafted with care by <strong>dinguschan</strong>. Built with vanilla HTML, CSS, and JavaScript - no frameworks needed!</p>
-                          <a href="https://github.com/dinguschan-owo/NitroOS" onclick="event.stopPropagation()">
+                          <p>NitroOS is crafted with care by <strong>jordan</strong>. Built with vanilla HTML, CSS, and JavaScript - no frameworks needed!</p>
+                          <a href="https://github.com/jordan-owo/NitroOS" onclick="event.stopPropagation()">
                               View on GitHub <i class="fas fa-external-link-alt"></i>
                           </a>
                       </div>
@@ -5333,34 +5333,34 @@ alt="favicon">
 
           <div class="about-section" style="margin-bottom: 2rem;">
             <h2 style="font-size: 1.25rem; color: var(--text-primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; font-family: fontb;">
-              <i class="fas fa-users" style="color: var(--accent);"></i> Developers
+              <i class="fas fa-users" style="color: var(--accent);"></i> Jordan Daniels Only
             </h2>
             <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
               Click on a developer's card to learn more about them and support their work.
             </p>
 
-            <div class="developers-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; align-items: start;">
+            <div class="Jordan Daniels Only-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; align-items: start;">
               
-              <!-- Developer: dinguschan -->
+              <!-- Developer: jordan -->
               <div class="developer-card" style="background: rgba(30, 35, 48, 0.6); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: all 0.3s ease;">
-                <div class="dev-header" onclick="toggleDevInfo('dinguschan')" style="padding: 1rem; cursor: pointer; display: flex; align-items: center; gap: 1rem; transition: background 0.2s ease;" 
+                <div class="dev-header" onclick="toggleDevInfo('jordan')" style="padding: 1rem; cursor: pointer; display: flex; align-items: center; gap: 1rem; transition: background 0.2s ease;" 
                      onmouseover="this.style.background='rgba(125, 211, 192, 0.1)'" onmouseout="this.style.background='transparent'">
                   <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--accent), var(--accent-hover)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--bg-primary); flex-shrink: 0;">
                     <i class="fas fa-user"></i>
                   </div>
                   <div style="flex: 1;">
-                    <div style="font-family: fontb; color: var(--text-primary); font-size: 1.1rem;">dinguschan</div>
+                    <div style="font-family: fontb; color: var(--text-primary); font-size: 1.1rem;">jordan</div>
                     <div style="color: var(--text-secondary); font-size: 0.85rem;">Lead Developer & Creator</div>
                   </div>
-                  <i class="fas fa-chevron-down dev-chevron" id="chevron-dinguschan" style="color: var(--text-secondary); transition: transform 0.3s ease;"></i>
+                  <i class="fas fa-chevron-down dev-chevron" id="chevron-jordan" style="color: var(--text-secondary); transition: transform 0.3s ease;"></i>
                 </div>
-                <div class="dev-info" id="devinfo-dinguschan" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background: rgba(21, 25, 35, 0.5);">
+                <div class="dev-info" id="devinfo-jordan" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background: rgba(21, 25, 35, 0.5);">
                   <div style="padding: 1rem; border-top: 1px solid var(--border);">
                     <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.6;">
                       i make proxies, tools, and most importantly, silly websites :D
                     </p>
                     <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-                      <a href="https://github.com/dinguschan-owo" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: rgba(125, 211, 192, 0.15); border: 1px solid rgba(125, 211, 192, 0.3); border-radius: 8px; color: var(--text-primary); text-decoration: none; font-size: 0.85rem; transition: all 0.2s ease;" 
+                      <a href="https://github.com/jordan-owo" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: rgba(125, 211, 192, 0.15); border: 1px solid rgba(125, 211, 192, 0.3); border-radius: 8px; color: var(--text-primary); text-decoration: none; font-size: 0.85rem; transition: all 0.2s ease;" 
                            onmouseover="this.style.background='rgba(125, 211, 192, 0.25)'" onmouseout="this.style.background='rgba(125, 211, 192, 0.15)'">
                         <i class="fab fa-github"></i> GitHub
                       </a>
@@ -5782,7 +5782,7 @@ print(f'Sum: {sum(numbers)}')
                 <div class="appstore-item-icon">
                     <i class="fas fa-moon"></i>
                 </div>
-                <div class="appstore-item-name">Dark Theme by dinguschan</div>
+                <div class="appstore-item-name">Dark Theme by jordan</div>
                 <div class="appstore-item-desc">The default NitroOS theme. Sleek dark interface with teal accents,
                     perfect for extended use and reducing eye strain.</div>
                 <button class="appstore-item-btn installed" style="opacity: 0.6; cursor: not-allowed;" disabled>
@@ -5793,7 +5793,7 @@ print(f'Sum: {sum(numbers)}')
                 <div class="appstore-item-icon">
                     <i class="fas fa-sun"></i>
                 </div>
-                <div class="appstore-item-name">Light Theme by dinguschan</div>
+                <div class="appstore-item-name">Light Theme by jordan</div>
                 <div class="appstore-item-desc">A bright and clean theme perfect for daytime use. Easy on the eyes with
                     light backgrounds and dark text.</div>
                 <button class="appstore-item-btn ${lightThemeInstalled ? "installed" : ""
@@ -7730,7 +7730,7 @@ function switchAppStoreSection(section, element) {
     const items = [
       {
         name: "Dark Theme",
-        author: "dinguschan",
+        author: "jordan",
         desc: "The default NitroOS theme. Sleek dark interface with teal accents, perfect for extended use and reducing eye strain.",
         customPreviewHtml: `<div class="illustration-dark-theme"><div class="illustration-dark-window"><div class="illustration-dark-header"></div><div class="illustration-dark-content"><div class="illustration-dark-line" style="width: 80%;"></div><div class="illustration-dark-line" style="width: 60%;"></div><div class="illustration-dark-line" style="width: 90%;"></div></div></div></div>`,
         isInstalled: true,
@@ -7738,7 +7738,7 @@ function switchAppStoreSection(section, element) {
         installButtonDisabled: true,
         type: "theme"
       },
-      getTheme("Light Theme", "dinguschan", "A bright and clean theme perfect for daytime use. Easy on the eyes with light backgrounds and dark text.", "light", "illustration-light-theme"),
+      getTheme("Light Theme", "jordan", "A bright and clean theme perfect for daytime use. Easy on the eyes with light backgrounds and dark text.", "light", "illustration-light-theme"),
       getTheme("Golden Theme", "lanefiedler-731", "Elegant golden accents with warm, luxurious dark backgrounds. Perfect for a premium look.", "golden", "illustration-golden-theme"),
       getTheme("Red Theme", "lanefiedler-731", "Bold and vibrant red accents for those who want to stand out. Energy meets elegance.", "red", "illustration-red-theme"),
       getTheme("Blue Theme", "lanefiedler-731", "Cool and calming blue tones. Professional and soothing for extended use.", "blue", "illustration-blue-theme"),
@@ -7761,7 +7761,7 @@ function switchAppStoreSection(section, element) {
     const items = [
       {
         name: "Startup Apps",
-        author: "dinguschan",
+        author: "jordan",
         desc: "Control which applications launch automatically on login with this convenient this built-in app.",
         customPreviewHtml: `<div class="illustration-startup-window"> <div class="illustration-startup-header">Startup Apps</div> <div class="illustration-startup-items"> <div class="illustration-startup-item"> <div class="illustration-startup-checkbox"></div> <div class="illustration-startup-icon"></div> <div class="illustration-startup-label"></div> </div> <div class="illustration-startup-item"> <div class="illustration-startup-checkbox"></div> <div class="illustration-startup-icon"></div> <div class="illustration-startup-label"></div> </div> <div class="illustration-startup-item"> <div class="illustration-startup-checkbox" style="background: rgba(125, 211, 192, 0.3);"></div> <div class="illustration-startup-icon"></div> <div class="illustration-startup-label"></div> </div> </div> </div><div class="offline-support" style="top: -90%;"><i class="fa-solid fa-file"></i> OFFLINE SUPPORT</div>`,
         isInstalled: installedApps.includes("startup-apps"),
@@ -7771,7 +7771,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Task Manager",
-        author: "dinguschan",
+        author: "jordan",
         desc: "Monitor and manage running applications and windows. View system statistics and close unresponsive apps with ease.",
         customPreviewHtml: `<div class="illustration-taskmanager"> <div class="illustration-taskmanager-header"> <div class="illustration-taskmanager-title">Task Manager</div> <div class="illustration-taskmanager-stat">CPU: 45%</div> </div> <div class="illustration-taskmanager-processes"> <div class="illustration-taskmanager-process"> <div class="illustration-taskmanager-process-icon"></div> <div class="illustration-taskmanager-process-name"></div> <div class="illustration-taskmanager-process-bar"> <div class="illustration-taskmanager-process-fill" style="width: 60%;"></div> </div> </div> <div class="illustration-taskmanager-process"> <div class="illustration-taskmanager-process-icon"></div> <div class="illustration-taskmanager-process-name"></div> <div class="illustration-taskmanager-process-bar"> <div class="illustration-taskmanager-process-fill" style="width: 35%;"></div> </div> </div> <div class="illustration-taskmanager-process"> <div class="illustration-taskmanager-process-icon"></div> <div class="illustration-taskmanager-process-name"></div> <div class="illustration-taskmanager-process-bar"> <div class="illustration-taskmanager-process-fill" style="width: 80%;"></div> </div> </div> </div> </div>`,
         isInstalled: installedApps.includes("task-manager"),
@@ -7801,7 +7801,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Helios",
-        author: "dinguschan",
+        author: "jordan",
         desc: "The classic CORS proxy you know and love, fit in to one single file.",
         customPreviewHtml: `<div class="illustration-helios"> <div class="illustration-helios-header"> <div class="illustration-helios-logo"></div> </div> </div>`,
         isInstalled: installedApps.includes("helios"),
@@ -7842,7 +7842,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Text Editor",
-        author: "dinguschan and Nitro OS Labs",
+        author: "jordan and Nitro OS Labs",
         desc: "A simple text editor for creating and editing text files.",
         isInstalled: installedApps.includes("editor"),
         installAction: "installApp('editor')",
@@ -7851,7 +7851,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Files",
-        author: "dinguschan and Nitro OS Labs",
+        author: "jordan and Nitro OS Labs",
         desc: "File manager for browsing and managing your files.",
         isInstalled: installedApps.includes("files"),
         installAction: "installApp('files')",
@@ -7860,7 +7860,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "About NitroOS",
-        author: "dinguschan and Nitro OS Labs",
+        author: "jordan and Nitro OS Labs",
         desc: "Learn more about NitroOS and its features.",
         isInstalled: installedApps.includes("about"),
         installAction: "installApp('about')",
@@ -7869,7 +7869,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Settings",
-        author: "dinguschan and Nitro OS Labs",
+        author: "jordan and Nitro OS Labs",
         desc: "Customize your NitroOS experience.",
         isInstalled: installedApps.includes("settings"),
         installAction: "installApp('settings')",
@@ -7878,7 +7878,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "App Store",
-        author: "dinguschan and Nitro OS Labs",
+        author: "jordan and Nitro OS Labs",
         desc: "Discover and install new apps and themes.",
         isInstalled: installedApps.includes("appstore"),
         installAction: "installApp('appstore')",
@@ -7887,7 +7887,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Calculator",
-        author: "dinguschan and Nitro OS Labs",
+        author: "jordan and Nitro OS Labs",
         desc: "A simple calculator for basic math operations.",
         isInstalled: installedApps.includes("calculator"),
         installAction: "installApp('calculator')",
@@ -7896,7 +7896,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Nitro OS Browser",
-        author: "dinguschan and Nitro OS Labs",
+        author: "jordan and Nitro OS Labs",
         desc: "Browse the web with this built-in browser.",
         isInstalled: installedApps.includes("browser"),
         installAction: "installApp('browser')",
@@ -7905,7 +7905,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Music",
-        author: "dinguschan and Nitro OS Labs",
+        author: "jordan and Nitro OS Labs",
         desc: "Play and manage your music files.",
         isInstalled: installedApps.includes("music"),
         installAction: "installApp('music')",
@@ -7914,7 +7914,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Photos",
-        author: "dinguschan and Nitro OS Labs",
+        author: "jordan and Nitro OS Labs",
         desc: "View and manage your photos.",
         isInstalled: installedApps.includes("photos"),
         installAction: "installApp('photos')",
@@ -7923,7 +7923,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Terminal",
-        author: "dinguschan and Nitro OS Labs",
+        author: "jordan and Nitro OS Labs",
         desc: "Command line interface for advanced users.",
         isInstalled: installedApps.includes("terminal"),
         installAction: "installApp('terminal')",
@@ -7932,7 +7932,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Python Interpreter",
-        author: "dinguschan and Nitro OS Labs",
+        author: "jordan and Nitro OS Labs",
         desc: "Run Python code interactively.",
         isInstalled: installedApps.includes("python"),
         installAction: "installApp('python')",
@@ -7941,7 +7941,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Achievements",
-        author: "dinguschan and Nitro OS Labs",
+        author: "jordan and Nitro OS Labs",
         desc: "Track your progress and unlock achievements.",
         isInstalled: installedApps.includes("achievements"),
         installAction: "installApp('achievements')",
@@ -7979,7 +7979,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "2048",
-        author: "dinguschan",
+        author: "jordan",
         desc: "Slide tiles to combine numbers and reach 2048! A addictive puzzle game that's easy to learn but hard to master.",
         customPreviewHtml: `<div class="illustration-2048"> <div class="illustration-2048-tile">2</div> <div class="illustration-2048-tile">4</div> <div class="illustration-2048-tile">8</div> <div class="illustration-2048-tile">16</div> <div class="illustration-2048-tile">32</div> <div class="illustration-2048-tile">64</div> <div class="illustration-2048-tile">128</div> ${Array(9).fill('<div class="illustration-2048-tile"></div>').join("")} </div>`,
         isInstalled: installedGames.includes("2048"),
@@ -7989,7 +7989,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Tic-Tac-Toe",
-        author: "dinguschan",
+        author: "jordan",
         desc: "Classic Tic-Tac-Toe against an AI opponent. Can you outsmart the computer and get three in a row?",
         customPreviewHtml: `<div class="illustration-tictactoe"> <div class="illustration-tictactoe-cell">X</div> <div class="illustration-tictactoe-cell">O</div> <div class="illustration-tictactoe-cell">X</div> <div class="illustration-tictactoe-cell"></div> <div class="illustration-tictactoe-cell">O</div> <div class="illustration-tictactoe-cell"></div> <div class="illustration-tictactoe-cell"></div> <div class="illustration-tictactoe-cell"></div> <div class="illustration-tictactoe-cell"></div> </div>`,
         isInstalled: installedGames.includes("tictactoe"),
@@ -9426,7 +9426,7 @@ function setupComplete() {
 
   let welcomeMessage = "Setup complete! Welcome to NitroOS";
   let toastIcon = "fa-check-circle";
-  if (username.toLowerCase() === "dinguschan") {
+  if (username.toLowerCase() === "jordan") {
     welcomeMessage = "Welcome back, developer! Is it really you?!";
     toastIcon = "fa-egg";
   }
@@ -13653,7 +13653,7 @@ function expandHelpTopic(topicId) {
                 <h3>Information</h3>
                 <ul>
                     <li><strong>Version</strong> - Current version information</li>
-                    <li><strong>Developer</strong> - dinguschan and Nitro OS Labs</li>
+                    <li><strong>Developer</strong> - jordan and Nitro OS Labs</li>
                     <li><strong>Features</strong> - Complete overview of capabilities</li>
                     <li><strong>Credits</strong> - Contributors and acknowledgments</li>
                 </ul>
@@ -16392,7 +16392,7 @@ ADVANCED FEATURES:
 - Context menus for desktop and file operations
 
 DEVELOPER INFO:
-- NitroOS created by lanefiedler-731, x8r, and dinguschan-owo
+- NitroOS created by lanefiedler-731, x8r, and jordan-owo
 - Open source on GitHub
 - No external frameworks (vanilla JS)
 - Community contributions welcome
@@ -18485,5 +18485,7 @@ document.addEventListener('contextmenu', (e) => {
 // Init new features
 enableDesktopSelection();
 updateTaskbarStyle();
+
+
 
 

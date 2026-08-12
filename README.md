@@ -128,7 +128,7 @@ Open the Nitro OS-OneFile/index.html file in your browser. Thatâ€™s it.
 
 ## ðŸ§© credits
 
-Developed by dinguschan, x8rr, and lanefiedler-731
+Developed by jordan, x8rr, and lanefiedler-731
 
 ## IF YOU ARE FORKING
 **License compliance notice (AGPL-3.0 Â§5):**
@@ -137,5 +137,7 @@ If you fork or redistribute Nitro OS, you must:
  - Add a **prominent** â€œModified from Nitro OSâ€ notice with the date of your change.
  - Provide full source to any users over a network.
  Non-compliant forks will be reported under GitHubâ€™s DMCA policy.
+
+
 
 
