@@ -1,4 +1,4 @@
-/**
+﻿/**
  * V86 Wrapper - Helper utilities for V86
  * Provides additional functionality on top of the real V86Starter
  */
@@ -564,3 +564,4 @@ if (typeof module !== 'undefined' && module.exports) {
     window.V86Wrapper = V86Wrapper;
     window.v86Wrapper = v86Wrapper;
 }
+

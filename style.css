@@ -1,4 +1,4 @@
-* {
+﻿* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -1487,7 +1487,7 @@ select:focus {
     z-index: 1000;
 }
 
-/* desktop click‑and‑drag selection rectangle */
+/* desktop clickâ€‘andâ€‘drag selection rectangle */
 .selection-box, .selection-rect {
     /* both class names supported for backwards compatibility */
     position: absolute;
@@ -2804,7 +2804,7 @@ select:focus {
 }
 
 .help-section li::before {
-    content: '➤';
+    content: 'âž¤';
     color: var(--accent);
     margin-right: 0.5rem;
 }
@@ -6277,7 +6277,7 @@ select:focus {
 }
 
 .help-expanded-content li::before {
-    content: '➤';
+    content: 'âž¤';
     position: absolute;
     left: 0;
     color: var(--accent);
@@ -7330,8 +7330,8 @@ select {
     word-wrap: break-word;
 }
 
-/* Nautilus AI Illustration */
-.illustration-nautilus-ai {
+/* Nitro OS AI Illustration */
+.illustration-Nitro OS-ai {
     width: 260px;
     height: 160px;
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
@@ -7342,7 +7342,7 @@ select {
     overflow: hidden;
 }
 
-.illustration-nautilus-ai-header {
+.illustration-Nitro OS-ai-header {
     height: 35px;
     background: rgba(15, 23, 42, 0.9);
     border-bottom: 1px solid rgba(125, 211, 192, 0.3);
@@ -7352,18 +7352,18 @@ select {
     gap: 0.5rem;
 }
 
-.illustration-nautilus-ai-icon {
+.illustration-Nitro OS-ai-icon {
     font-size: 14px;
     color: var(--accent);
 }
 
-.illustration-nautilus-ai-title {
+.illustration-Nitro OS-ai-title {
     font-size: 10px;
     color: var(--accent);
     font-family: fontb;
 }
 
-.illustration-nautilus-ai-content {
+.illustration-Nitro OS-ai-content {
     flex: 1;
     padding: 0.75rem;
     display: flex;
@@ -7371,7 +7371,7 @@ select {
     gap: 0.5rem;
 }
 
-.illustration-nautilus-ai-msg-ai {
+.illustration-Nitro OS-ai-msg-ai {
     background: rgba(125, 211, 192, 0.1);
     border: 1px solid rgba(125, 211, 192, 0.3);
     border-radius: 8px 8px 8px 0;
@@ -7380,14 +7380,14 @@ select {
     align-self: flex-start;
 }
 
-.illustration-nautilus-ai-line {
+.illustration-Nitro OS-ai-line {
     height: 4px;
     background: rgba(125, 211, 192, 0.4);
     border-radius: 2px;
     margin-bottom: 3px;
 }
 
-.illustration-nautilus-ai-msg-user {
+.illustration-Nitro OS-ai-msg-user {
     background: rgba(30, 41, 59, 0.8);
     border: 1px solid rgba(148, 163, 184, 0.3);
     border-radius: 8px 8px 0 8px;
@@ -7573,3 +7573,5 @@ select {
     position: relative;
     z-index: 1;
 }
+
+

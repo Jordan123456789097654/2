@@ -1,4 +1,4 @@
-/**
+﻿/**
  * V86 Resource Manager
  * Handles loading and caching of V86 resources from base64 files
  */
@@ -358,3 +358,4 @@ if (typeof module !== 'undefined' && module.exports) {
     window.V86ResourceManager = V86ResourceManager;
     window.v86ResourceManager = v86ResourceManager;
 }
+

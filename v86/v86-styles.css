@@ -1,4 +1,4 @@
-/* V86 Emulator Styles */
+﻿/* V86 Emulator Styles */
 
 .v86-emulator {
     display: flex;
@@ -362,7 +362,7 @@
     }
 }
 
-/* Prevent NautilusOS conflicts when input is active */
+/* Prevent NitroOS conflicts when input is active */
 body.v86-input-active {
     /* Disable text selection */
     user-select: none;
@@ -802,3 +802,4 @@ nfiguration Panel Improvements */
 .v86-config-row input[type="file"]::file-selector-button:hover {
     background: var(--accent-hover);
 }
+

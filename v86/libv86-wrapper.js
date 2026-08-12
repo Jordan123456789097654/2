@@ -1,4 +1,4 @@
-/**
+﻿/**
  * V86 Library Wrapper
  * This wraps the V86 module and exposes V86Starter to the global scope
  */
@@ -34,3 +34,5 @@ if (typeof window !== 'undefined') {
         console.log('Available globals:', Object.keys(window).filter(k => k.includes('V86') || k.includes('v86')));
     }
 }
+
+

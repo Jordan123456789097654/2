@@ -1,4 +1,4 @@
-// Lightweight tabs + live catalog loader + GitHub issue link builder
+﻿// Lightweight tabs + live catalog loader + GitHub issue link builder
 // Catalog loader
 async function loadCatalogs(){
 const catalogs = $all('.catalog');
@@ -66,7 +66,7 @@ const body = encodeURIComponent(`### ${capitalize(type)} submission\n\n`+
 
 
 const labels = encodeURIComponent(type);
-const link = `https://github.com/nautilus-os/community/issues/new?title=${title}&body=${body}&labels=${labels}`;
+const link = `https://github.com/Nitro OS-os/community/issues/new?title=${title}&body=${body}&labels=${labels}`;
 window.open(link, '_blank','noopener');
 });
 }
@@ -85,8 +85,8 @@ const body = encodeURIComponent((f.get('body')||'').trim());
 
 
 const base = target === 'core'
-? 'https://github.com/nautilus-os/NautilusOS/issues/new'
-: 'https://github.com/nautilus-os/community/issues/new';
+? 'https://github.com/Nitro OS-os/NitroOS/issues/new'
+: 'https://github.com/Nitro OS-os/community/issues/new';
 
 
 const labels = encodeURIComponent('feature');
@@ -138,3 +138,4 @@ loadCatalogs();
 initSubmitForm();
 initRequestForm();
 });
+

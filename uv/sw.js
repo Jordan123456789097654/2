@@ -1,4 +1,4 @@
-importScripts('uv.bundle.js');
+﻿importScripts('uv.bundle.js');
 importScripts('uv.config.js');
 importScripts(__uv$config.sw || 'uv.sw.js');
 
@@ -33,3 +33,4 @@ self.addEventListener("activate", () => {
     const bc = new BroadcastChannel("UvServiceWorker");
     bc.postMessage("Active");
 });
+

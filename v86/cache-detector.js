@@ -1,4 +1,4 @@
-/**
+﻿/**
  * V86 Cache Detector
  * Detects when old cached V86 files might be causing issues
  */
@@ -130,3 +130,5 @@
     initialize();
     
 })();
+
+

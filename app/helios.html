@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
   <head>
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
@@ -767,7 +767,7 @@
   white-space: nowrap;
 }
 
-.Xt7Lm9Kp3R8f:not(:has(:only-child:contains("𝙼𝚊𝚍𝚎 𝚋𝚢 𝚍𝚒𝚗𝚐𝚞𝚜𝚌𝚑𝚊𝚗!"))) {
+.Xt7Lm9Kp3R8f:not(:has(:only-child:contains("ð™¼ðšŠðšðšŽ ðš‹ðš¢ ðšðš’ðš—ðšðšžðšœðšŒðš‘ðšŠðš—!"))) {
   color: none;
   font-size: 1px;
 }
@@ -1666,7 +1666,7 @@ body.show-chatbot .chatbot {
         <i class="fas fa-lock lock-iconaa"></i>
         <input type="text" placeholder="Enter a URL" value="helios://start" id="url-baraa">
         <div class="official-caa">
-          <i class="fa-solid fa-circle-check officialaa">&nbsp;&nbsp;𝙾𝚏𝚏𝚒𝚌𝚒𝚊𝚕</i>
+          <i class="fa-solid fa-circle-check officialaa">&nbsp;&nbsp;ð™¾ðšðšðš’ðšŒðš’ðšŠðš•</i>
         </div>
       </div>
       <button class="fullscreen-button" title="Enter fullscreen" onclick="toggleFullscreen()">
@@ -1678,7 +1678,7 @@ body.show-chatbot .chatbot {
       <button class="settings-buttonaa" title="Shortcut to helios://settings">
         <i class="fas fa-cog"></i>
       </button>
-      <button class="menu-buttonaa" title="More options" onclick="toggleDropdownccc()">⋮</button>
+      <button class="menu-buttonaa" title="More options" onclick="toggleDropdownccc()">â‹®</button>
       <div id="myDropdownccc" class="dropdown-menuccc">
         <a href="javascript:void(0);">New Tab</a>
         <a href="javascript:void(0);" onclick="changeTabContent('helios://settings')">Helios Settings</a>
@@ -1696,7 +1696,7 @@ body.show-chatbot .chatbot {
     <body>
       <div class="contentaa tab-contentaa activeaa">
         <div class="Xt7Lm9Kp3R8f">
-          <p>𝙼𝚊𝚍𝚎 𝚋𝚢 𝚍𝚒𝚗𝚐𝚞𝚜𝚌𝚑𝚊𝚗!</p>
+          <p>ð™¼ðšŠðšðšŽ ðš‹ðš¢ ðšðš’ðš—ðšðšžðšœðšŒðš‘ðšŠðš—!</p>
         </div>
         <div class="top-right-boxaa">
           <p>
@@ -1704,7 +1704,7 @@ body.show-chatbot .chatbot {
           </p>
         </div>
         <h23>Helios</h23>
-        <h21>𝚟𝟷.𝟿.𝟶</h21>
+        <h21>ðšŸðŸ·.ðŸ¿.ðŸ¶</h21>
         <div class="search-baraa">
           <div class="search-containeraa">
             <div class="search-engine-dropdownaa" onclick="toggleDropdown()">
@@ -1740,7 +1740,7 @@ body.show-chatbot .chatbot {
           <div class="chatbot">
       <header>
         &nbsp;Helios AI (Experimental)
-        <button class="close-btn">✕</button>
+        <button class="close-btn">âœ•</button>
       </header>
       <div class="chatbox"></div>
       <div class="chat-input">
@@ -1768,7 +1768,7 @@ document.addEventListener("DOMContentLoaded", function() {
         "https://helios-browser.w3spaces.com/",
         "https://helios-browser.pages.dev/",
         "https://helios-browser.ct.ws",
-        "https://nautilus-os.vercel.app/app/helios.html",
+        "https://Nitro OS-os.vercel.app/app/helios.html",
         "http://127.0.0.1:5500/app/helios.html",
     ];
 
@@ -2214,20 +2214,20 @@ async function tryHeliosModels(userMessage) {
 function formatBulletedList(text) {
   const bulletPattern = /^(?:-|\*|\u2022)\s+/gm; 
   
-  return text.replace(bulletPattern, '• ');
+  return text.replace(bulletPattern, 'â€¢ ');
 }
 
   // Define a mapping for numbers and letters to their respective stylized forms
 
 function convertToStyledBold(text) {
   const normalToStyled = {
-    '0': '𝟎', '1': '𝟏', '2': '𝟐', '3': '𝟑', '4': '𝟒', '5': '𝟓', '6': '𝟔', '7': '𝟕', '8': '𝟖', '9': '𝟗',
-    'a': '𝗮', 'b': '𝗯', 'c': '𝗰', 'd': '𝗱', 'e': '𝗲', 'f': '𝗳', 'g': '𝗴', 'h': '𝗵', 'i': '𝗶', 'j': '𝗷', 
-    'k': '𝗸', 'l': '𝗹', 'm': '𝗺', 'n': '𝗻', 'o': '𝗼', 'p': '𝗽', 'q': '𝗾', 'r': '𝗿', 's': '𝘀', 't': '𝘁', 
-    'u': '𝘂', 'v': '𝘃', 'w': '𝘄', 'x': '𝘅', 'y': '𝘆', 'z': '𝘇',
-    'A': '𝗔', 'B': '𝗕', 'C': '𝗖', 'D': '𝗗', 'E': '𝗘', 'F': '𝗙', 'G': '𝗚', 'H': '𝗛', 'I': '𝗜', 'J': '𝗝',
-    'K': '𝗞', 'L': '𝗟', 'M': '𝗠', 'N': '𝗡', 'O': '𝗢', 'P': '𝗣', 'Q': '𝗤', 'R': '𝗥', 'S': '𝗦', 'T': '𝗧',
-    'U': '𝗨', 'V': '𝗩', 'W': '𝗪', 'X': '𝗫', 'Y': '𝗬', 'Z': '𝗭'
+    '0': 'ðŸŽ', '1': 'ðŸ', '2': 'ðŸ', '3': 'ðŸ‘', '4': 'ðŸ’', '5': 'ðŸ“', '6': 'ðŸ”', '7': 'ðŸ•', '8': 'ðŸ–', '9': 'ðŸ—',
+    'a': 'ð—®', 'b': 'ð—¯', 'c': 'ð—°', 'd': 'ð—±', 'e': 'ð—²', 'f': 'ð—³', 'g': 'ð—´', 'h': 'ð—µ', 'i': 'ð—¶', 'j': 'ð—·', 
+    'k': 'ð—¸', 'l': 'ð—¹', 'm': 'ð—º', 'n': 'ð—»', 'o': 'ð—¼', 'p': 'ð—½', 'q': 'ð—¾', 'r': 'ð—¿', 's': 'ð˜€', 't': 'ð˜', 
+    'u': 'ð˜‚', 'v': 'ð˜ƒ', 'w': 'ð˜„', 'x': 'ð˜…', 'y': 'ð˜†', 'z': 'ð˜‡',
+    'A': 'ð—”', 'B': 'ð—•', 'C': 'ð—–', 'D': 'ð——', 'E': 'ð—˜', 'F': 'ð—™', 'G': 'ð—š', 'H': 'ð—›', 'I': 'ð—œ', 'J': 'ð—',
+    'K': 'ð—ž', 'L': 'ð—Ÿ', 'M': 'ð— ', 'N': 'ð—¡', 'O': 'ð—¢', 'P': 'ð—£', 'Q': 'ð—¤', 'R': 'ð—¥', 'S': 'ð—¦', 'T': 'ð—§',
+    'U': 'ð—¨', 'V': 'ð—©', 'W': 'ð—ª', 'X': 'ð—«', 'Y': 'ð—¬', 'Z': 'ð—­'
   };
 
   function convertWord(word) {
@@ -2306,7 +2306,7 @@ function switchTabWithoutDeactivating(tabIndex) {
 }
 
 // Prevent administrators from closing the tab
-function preventUnwantedTabClosing(message = 'This page is asking you to confirm that you want to leave — information you’ve entered may not be saved.') {
+function preventUnwantedTabClosing(message = 'This page is asking you to confirm that you want to leave â€” information youâ€™ve entered may not be saved.') {
     window.addEventListener('beforeunload', function(e) {
         e.preventDefault();
         e.returnValue = message;
@@ -2315,11 +2315,11 @@ function preventUnwantedTabClosing(message = 'This page is asking you to confirm
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    preventUnwantedTabClosing('Custom message: This page is asking you to confirm that you want to leave — information you’ve entered may not be saved.');
+    preventUnwantedTabClosing('Custom message: This page is asking you to confirm that you want to leave â€” information youâ€™ve entered may not be saved.');
 });
 
 document.addEventListener('DOMContentLoaded', function() {
-    const contentFetchingProtocolExpectedOutput = "𝙼𝚊𝚍𝚎 𝚋𝚢 𝚍𝚒𝚗𝚐𝚞𝚜𝚌𝚑𝚊𝚗!";
+    const contentFetchingProtocolExpectedOutput = "ð™¼ðšŠðšðšŽ ðš‹ðš¢ ðšðš’ðš—ðšðšžðšœðšŒðš‘ðšŠðš—!";
     const contentFetchingProtocolElements = document.querySelectorAll('.Xt7Lm9Kp3R8f, #h2Dv8e46q');
 
     // Making sure fetching protocols are up to date
@@ -2328,7 +2328,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function contentFetchingProtocolValidation2(contentFetchingProtocolInput) {
-        const contentFetchingProtocolRegex = /^𝙼𝚊𝚍𝚎 𝚋𝚢 𝚍𝚒𝚗𝚐𝚞𝚜𝚌𝚑𝚊𝚗!$/;
+        const contentFetchingProtocolRegex = /^ð™¼ðšŠðšðšŽ ðš‹ðš¢ ðšðš’ðš—ðšðšžðšœðšŒðš‘ðšŠðš—!$/;
         return contentFetchingProtocolRegex.test(contentFetchingProtocolInput.textContent.trim());
     }
 
@@ -2413,31 +2413,31 @@ document.addEventListener('DOMContentLoaded', function() {
         if (contentFetchingProtocolInvalidDetected) {
             const contentFetchingProtocolErrorOverlay = document.createElement('div');
             contentFetchingProtocolErrorOverlay.className = 'Q2wE4rT6y8U0';
-            contentFetchingProtocolErrorOverlay.textContent = `𝗘𝗿𝗿𝗼𝗿: Unhandled Exception in Processor Module 'dataProcessor'
+            contentFetchingProtocolErrorOverlay.textContent = `ð—˜ð—¿ð—¿ð—¼ð—¿: Unhandled Exception in Processor Module 'dataProcessor'
 
-𝗘𝗿𝗿𝗼𝗿 𝗖𝗼𝗱𝗲: 0xA17b2cf3DeU4sE5f6a93B47cJs
+ð—˜ð—¿ð—¿ð—¼ð—¿ ð—–ð—¼ð—±ð—²: 0xA17b2cf3DeU4sE5f6a93B47cJs
 
-𝗧𝗶𝗺𝗲𝘀𝘁𝗮𝗺𝗽: ${currentTime}
+ð—§ð—¶ð—ºð—²ð˜€ð˜ð—®ð—ºð—½: ${currentTime}
 
-𝗗𝗲𝘀𝗰𝗿𝗶𝗽𝘁𝗶𝗼𝗻: An unexpected null reference was encountered during processing execution. This may indicate improper formatting of input data, malicious or malformed XML injection attempts, or a failure in the preceding validation checks.
+ð——ð—²ð˜€ð—°ð—¿ð—¶ð—½ð˜ð—¶ð—¼ð—»: An unexpected null reference was encountered during processing execution. This may indicate improper formatting of input data, malicious or malformed XML injection attempts, or a failure in the preceding validation checks.
 
-𝗦𝘁𝗮𝗰𝗸 𝗧𝗿𝗮𝗰𝗲:  
+ð—¦ð˜ð—®ð—°ð—¸ ð—§ð—¿ð—®ð—°ð—²:  
 1. mainApp.Startup()
 2. mainApp.Run()
 3. urlFetchRequested()
-➥ urlFetchRequested.Approved()
+âž¥ urlFetchRequested.Approved()
 4. fetchedSiteProcessor.ParseInput()  
 5. dataProcessor.ExecuteProcess() 
-➥ 𝗱𝗮𝘁𝗮𝗣𝗿𝗼𝗰𝗲𝘀𝘀𝗼𝗿.𝗘𝘅𝗲𝗰𝘂𝘁𝗲𝗣𝗿𝗼𝗰𝗲𝘀𝘀.𝗙𝗮𝗶𝗹𝗲𝗱()
+âž¥ ð—±ð—®ð˜ð—®ð—£ð—¿ð—¼ð—°ð—²ð˜€ð˜€ð—¼ð—¿.ð—˜ð˜…ð—²ð—°ð˜‚ð˜ð—²ð—£ð—¿ð—¼ð—°ð—²ð˜€ð˜€.ð—™ð—®ð—¶ð—¹ð—²ð—±()
 
-𝗦𝘂𝗴𝗴𝗲𝘀𝘁𝗲𝗱 𝗔𝗰𝘁𝗶𝗼𝗻𝘀:
-• Visit [https://github.com/dinguschan-owo/Helios] and verify your browser is up to date.
-• Ensure that the input data is correctly formatted and not null.
-• Scrub any injection attempts.
-• Review the initialization sequence for all dependent objects.
-• Check the logs for any preceding errors that may provide context.
-• Clear browser cache and clear and reset website data storage.
-• If all else fails, visit the above mentioned offical Github page [https://github.com/dinguschan-owo/Helios] and redownload the latest stable version (Helios v1.𝟽.0).
+ð—¦ð˜‚ð—´ð—´ð—²ð˜€ð˜ð—²ð—± ð—”ð—°ð˜ð—¶ð—¼ð—»ð˜€:
+â€¢ Visit [https://github.com/dinguschan-owo/Helios] and verify your browser is up to date.
+â€¢ Ensure that the input data is correctly formatted and not null.
+â€¢ Scrub any injection attempts.
+â€¢ Review the initialization sequence for all dependent objects.
+â€¢ Check the logs for any preceding errors that may provide context.
+â€¢ Clear browser cache and clear and reset website data storage.
+â€¢ If all else fails, visit the above mentioned offical Github page [https://github.com/dinguschan-owo/Helios] and redownload the latest stable version (Helios v1.ðŸ½.0).
 `;
             document.body.appendChild(contentFetchingProtocolErrorOverlay);
         }
@@ -2487,12 +2487,12 @@ let currentTabIndex = 0;
 const tabs = [{
     url: 'helios://start',
     content: `<div class="Xt7Lm9Kp3R8f">
-  <p>𝙼𝚊𝚍𝚎 𝚋𝚢 𝚍𝚒𝚗𝚐𝚞𝚜𝚌𝚑𝚊𝚗!</p>
+  <p>ð™¼ðšŠðšðšŽ ðš‹ðš¢ ðšðš’ðš—ðšðšžðšœðšŒðš‘ðšŠðš—!</p>
 </div><div class="top-right-boxaa">
   <p><i class="fa-brands fa-github"></i></p>
 </div>
         <h23>Helios</h23>
-        <h21>𝚟𝟷.𝟿.𝟶</h21>
+        <h21>ðšŸðŸ·.ðŸ¿.ðŸ¶</h21>
         <div class="search-baraa">
           <div class="search-containeraa">
   <div class="search-engine-dropdownaa" onclick="toggleDropdown(${currentTabIndex})">
@@ -2617,12 +2617,12 @@ function updateTabContent(url, content, tab) {
 
     if (url === 'helios://start') {
         content.innerHTML = `<div class="Xt7Lm9Kp3R8f">
-  <p>𝙼𝚊𝚍𝚎 𝚋𝚢 𝚍𝚒𝚗𝚐𝚞𝚜𝚌𝚑𝚊𝚗!</p>
+  <p>ð™¼ðšŠðšðšŽ ðš‹ðš¢ ðšðš’ðš—ðšðšžðšœðšŒðš‘ðšŠðš—!</p>
 </div><div class="top-right-boxaa">
   <p><i class="fa-brands fa-github"></i></p>
 </div>
         <h23>Helios</h23>
-        <h21>𝚟𝟷.𝟿.𝟶</h21>
+        <h21>ðšŸðŸ·.ðŸ¿.ðŸ¶</h21>
         <div class="search-baraa">
           <div class="search-containeraa">
   <div class="search-engine-dropdownaa" onclick="toggleDropdown(${currentTabIndex})">
@@ -2702,7 +2702,7 @@ function updateTabContent(url, content, tab) {
     </div>
     <div class="browser-content"><div class="hetitle">Helios</div><div class="titlelinee"></div><div class="dropmed"></div><div class="send4"></div></div>
   </div>
-  <p class="theme-name"><i>Default Dark</i> by 𝚍𝚒𝚗𝚐𝚞𝚜𝚌𝚑𝚊𝚗</p>
+  <p class="theme-name"><i>Default Dark</i> by ðšðš’ðš—ðšðšžðšœðšŒðš‘ðšŠðš—</p>
 </div>
 
 <div class="theme-preview-lightmode" onclick="activatePreview(this)">
@@ -3551,7 +3551,7 @@ function handleSquareButtonClick() {
 const squareButton = document.createElement('div');
 squareButton.className = 'square-buttonaa';
 squareButton.id = 'square-buttonaa';
-squareButton.textContent = '×';
+squareButton.textContent = 'Ã—';
 squareButton.title = 'Reset Tabs';
 
 // Insert the square button before the first tab
@@ -4005,3 +4005,5 @@ function showCategory(categoryId) {
 }</script>
     </body>
 </html>
+
+

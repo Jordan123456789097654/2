@@ -1,4 +1,4 @@
-* {
+﻿* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -2227,7 +2227,7 @@ select:focus {
 }
 
 .help-section li::before {
-    content: '➤';
+    content: 'âž¤';
     color: var(--accent);
     margin-right: 0.5rem;
 }
@@ -5772,7 +5772,7 @@ select:focus {
 }
 
 .help-expanded-content li::before {
-    content: '➤';
+    content: 'âž¤';
     position: absolute;
     left: 0;
     color: var(--accent);
@@ -6681,3 +6681,5 @@ select {
     right: -48%;
     backdrop-filter: blur(40px);
 }
+
+

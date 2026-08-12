@@ -1,13 +1,13 @@
-
-### `DAWG CHECK OUT GUST (https://github.com/nautilus-os/GUST)!! NAUTILUS LABS's FLAGSHIP PROXY! (ITS ALSO UNBLOCKABLE, WHICH NO OTHER PROXY CAN BOAST)`
+﻿
+### `DAWG CHECK OUT GUST (https://github.com/Nitro OS-os/GUST)!! Nitro OS LABS's FLAGSHIP PROXY! (ITS ALSO UNBLOCKABLE, WHICH NO OTHER PROXY CAN BOAST)`
 ## Nitro OS
 
 Nitro OS is a web-based operating system built entirely in HTML, CSS, and JS.
-Boot it up, log in, and mess around like it’s a real desktop with proxies, games, apps, an app store, windows, a file explorer, taskbar, and more.
+Boot it up, log in, and mess around like itâ€™s a real desktop with proxies, games, apps, an app store, windows, a file explorer, taskbar, and more.
 
-NAUTILUS BLOCKED BY YOUR SCHOOL?? DOWNLOAD "index.html" from the Nitro OS-OneFile folder! Open up index.html and you'll have (most*) of Nautilus's features!
+Nitro OS BLOCKED BY YOUR SCHOOL?? DOWNLOAD "index.html" from the Nitro OS-OneFile folder! Open up index.html and you'll have (most*) of Nitro OS's features!
 
-*Nautilus Browser is disabled by default in the file, but you may reenable it in the experimental settings under the BIOS (Left shift/F2 during boot), or in the experimental settings under Advanced. The Ultraviolet browser will not work in the file, unfortunately, due to service workers not working in file:/// or file:// url's :(
+*Nitro OS Browser is disabled by default in the file, but you may reenable it in the experimental settings under the BIOS (Left shift/F2 during boot), or in the experimental settings under Advanced. The Ultraviolet browser will not work in the file, unfortunately, due to service workers not working in file:/// or file:// url's :(
 
 ---
 
@@ -15,11 +15,11 @@ NAUTILUS BLOCKED BY YOUR SCHOOL?? DOWNLOAD "index.html" from the Nitro OS-OneFil
 
 Make your own vercel.app instance of Nitro OS with this handy button!
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fnautilus-os%2FNitro OS)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FNitro-os%2FNitro OS)
 
 You can also do this with Netlify!
 
-[![Deploy with Netlify](https://netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/nautilus-os/nautilusos)
+[![Deploy with Netlify](https://netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Nitro OS-os/NitroOS)
 
 
 You can also deploy Nitro OS in a Github Codespace:
@@ -37,22 +37,22 @@ You can also deploy Nitro OS in a Github Codespace:
 
 ---
 
-## ✨ features
+## âœ¨ features
 
-There’s a ton of stuff to play with, but here’s a quick rundown (seriously, check them all out yourself):
+Thereâ€™s a ton of stuff to play with, but hereâ€™s a quick rundown (seriously, check them all out yourself):
 
 - bootloader and login screen
 - advanced cloaking options not seen in other proxies
 - allows creation of multiple accounts with different editable  permissions (superuser or standard users)
 - THREE built in proxy browsers, all using different technologies
-- tons of themes to customize Nautilus to your preference
+- tons of themes to customize Nitro OS to your preference
 - fully animated desktop environment
 - BIOS for power users
 - draggable + resizable windows
 - notifications and a quick action menu
 - built in screenshotting, media viewing, music playing and more
 - taskbar to keep your apps organized
-- custom right-click menu to quickly perform tasks within Nautilus
+- custom right-click menu to quickly perform tasks within Nitro OS
 - searchable start menu with user info and apps grid  
 - a multitude of preinstalled apps + an app store to discover more
 - tons of customization and settings
@@ -63,7 +63,7 @@ Basically... a whole little OS in your browser :D
 
 ---
 
-## 🚧 todos (devs view dev discord for more)
+## ðŸš§ todos (devs view dev discord for more)
 
 - [ ] RIGHT CLICK MEN U IS BROKEN :((((((
 - [ ] automaqitcally lower the margin bottom on desktop icons when switching to small icons and large icons. for medium and extra large it just looks fine idk
@@ -85,12 +85,12 @@ Basically... a whole little OS in your browser :D
 
 ---
 
-## 🌐 domain ideas
+## ðŸŒ domain ideas
 
-- `nautilusos.app` $14.20/year at cloudflare or
-- `nautilusos.me` $2.99/first year at dreamhost
+- `NitroOS.app` $14.20/year at cloudflare or
+- `NitroOS.me` $2.99/first year at dreamhost
 - `nautliusos.xyz` $2.00/year at namecheap (some 90% off deal)
-- `nautiluson.top` $4.63/year at porkbun
+- `Nitroon.top` $4.63/year at porkbun
   
 Feel like donating? We accept Monero (XMR)!
 
@@ -99,7 +99,7 @@ Feel like donating? We accept Monero (XMR)!
 
 ---
 
-## 🖼 screenshots (this is like 5% of the entire project, check it out to see it all yourself!!)
+## ðŸ–¼ screenshots (this is like 5% of the entire project, check it out to see it all yourself!!)
 
 <img width="1918" height="897" alt="image" src="https://github.com/user-attachments/assets/c8911ec5-7748-4287-ba48-4370a44608be" />
 <img width="1917" height="906" alt="image" src="https://github.com/user-attachments/assets/8d853477-0fb4-45f1-a3cb-3e88169eb765" />
@@ -112,7 +112,7 @@ Feel like donating? We accept Monero (XMR)!
 
 ---
 
-## 💡 more about
+## ðŸ’¡ more about
 
 This is mostly just a fun UI sandbox with no backend or external data storage. It just seemed like the logical next step after Helios Browser.  
 Everything runs client-side.  
@@ -120,20 +120,22 @@ Built with just HTML, CSS, and JS (no frameworks, no CDNs except icons/fonts)
 
 ---
 
-## 🧠 try it
+## ðŸ§  try it
 
-Open the Nitro OS-OneFile/index.html file in your browser. That’s it. 
+Open the Nitro OS-OneFile/index.html file in your browser. Thatâ€™s it. 
 
 ---
 
-## 🧩 credits
+## ðŸ§© credits
 
 Developed by dinguschan, x8rr, and lanefiedler-731
 
 ## IF YOU ARE FORKING
-**License compliance notice (AGPL-3.0 §5):**
+**License compliance notice (AGPL-3.0 Â§5):**
 If you fork or redistribute Nitro OS, you must:
  - Keep our copyright & license files intact.
- - Add a **prominent** “Modified from Nitro OS” notice with the date of your change.
+ - Add a **prominent** â€œModified from Nitro OSâ€ notice with the date of your change.
  - Provide full source to any users over a network.
- Non-compliant forks will be reported under GitHub’s DMCA policy.
+ Non-compliant forks will be reported under GitHubâ€™s DMCA policy.
+
+

@@ -1,4 +1,4 @@
-// ==================== NITRO BIOS SYSTEM ====================
+﻿// ==================== NITRO BIOS SYSTEM ====================
 // Press Delete, ~, or ` during boot to enter BIOS
 (function () {
   const bootloader = document.getElementById('bootloader');
@@ -38,7 +38,7 @@
     biosOverlay.id = 'nitroBIOS';
     biosOverlay.innerHTML = `
       <style>
-        #nautilusBIOS {
+        #NitroBIOS {
           position: fixed;
           inset: 0;
           background: #0000aa;
@@ -48,7 +48,7 @@
           padding: 20px;
           overflow: auto;
         }
-        #nautilusBIOS .bios-header {
+        #NitroBIOS .bios-header {
           background: #aaaaaa;
           color: #0000aa;
           padding: 8px 16px;
@@ -56,48 +56,48 @@
           font-size: 18px;
           margin-bottom: 20px;
         }
-        #nautilusBIOS .bios-section {
+        #NitroBIOS .bios-section {
           border: 1px solid #aaaaaa;
           margin: 10px 0;
           padding: 10px;
         }
-        #nautilusBIOS .bios-section-title {
+        #NitroBIOS .bios-section-title {
           background: #aaaaaa;
           color: #0000aa;
           padding: 4px 8px;
           margin: -10px -10px 10px -10px;
           font-weight: bold;
         }
-        #nautilusBIOS .bios-row {
+        #NitroBIOS .bios-row {
           display: flex;
           justify-content: space-between;
           padding: 4px 0;
         }
-        #nautilusBIOS .bios-label {
+        #NitroBIOS .bios-label {
           color: #ffffff;
         }
-        #nautilusBIOS .bios-value {
+        #NitroBIOS .bios-value {
           color: #ffff00;
         }
-        #nautilusBIOS .bios-menu-item {
+        #NitroBIOS .bios-menu-item {
           padding: 6px 12px;
           cursor: pointer;
         }
-        #nautilusBIOS .bios-menu-item.selected {
+        #NitroBIOS .bios-menu-item.selected {
           background: #aaaaaa;
           color: #0000aa;
         }
-        #nautilusBIOS .bios-menu-item:hover:not(.selected) {
+        #NitroBIOS .bios-menu-item:hover:not(.selected) {
           background: #555555;
         }
-        #nautilusBIOS .bios-toggle {
+        #NitroBIOS .bios-toggle {
           cursor: pointer;
           padding: 4px 8px;
         }
-        #nautilusBIOS .bios-toggle:hover {
+        #NitroBIOS .bios-toggle:hover {
           background: #555555;
         }
-        #nautilusBIOS .bios-footer {
+        #NitroBIOS .bios-footer {
           position: fixed;
           bottom: 0;
           left: 0;
@@ -108,7 +108,7 @@
           display: flex;
           justify-content: space-between;
         }
-        #nautilusBIOS .bios-warning {
+        #NitroBIOS .bios-warning {
           color: #ff5555;
           font-weight: bold;
         }
@@ -121,7 +121,7 @@
             <div class="bios-section-title">System Information</div>
             <div class="bios-row">
               <span class="bios-label">OS Version:</span>
-              <span class="bios-value">NautilusOS 1.5</span>
+              <span class="bios-value">NitroOS 1.5</span>
             </div>
             <div class="bios-row">
               <span class="bios-label">Browser:</span>
@@ -176,7 +176,7 @@
             
             <!-- Bypass File Protocol Warning -->
             <div class="bios-row bios-toggle" onclick="toggleBiosSetting('bypassFileWarning')">
-              <span class="bios-label">[${localStorage.getItem('nautilusOS_bypassFileWarning') === 'true' ? 'X' : ' '}] Bypass File Protocol Warnings</span>
+              <span class="bios-label">[${localStorage.getItem('NitroOS_bypassFileWarning') === 'true' ? 'X' : ' '}] Bypass File Protocol Warnings</span>
             </div>
             
             <!-- Custom WebLLM Model -->
@@ -184,10 +184,10 @@
               <div class="bios-label" style="margin-bottom: 4px;">Custom WebLLM Model ID:</div>
               <div style="display: flex; gap: 8px;">
                 <input type="text" id="biosWebLLMModel" 
-                  value="${localStorage.getItem('nautilusOS_customWebLLMModel') || ''}" 
+                  value="${localStorage.getItem('NitroOS_customWebLLMModel') || ''}" 
                   placeholder="e.g. Qwen2.5-0.5B-Instruct-q4f16_1-MLC"
                   style="flex: 1; background: #aaaaaa; color: #0000aa; border: none; font-family: 'Courier New', monospace; padding: 4px;"
-                  onchange="localStorage.setItem('nautilusOS_customWebLLMModel', this.value)">
+                  onchange="localStorage.setItem('NitroOS_customWebLLMModel', this.value)">
               </div>
               <div style="font-size: 10px; color: #888; margin-top: 2px;">Leave empty to use default. Reload required.</div>
             </div>
@@ -516,7 +516,7 @@ class encryption {
 const idb = new db("asdfsdff", "sdffjdk");
 let windows = {};
 let zIndexCounter = 100;
-let currentUsername = localStorage.getItem("nautilusOS_username") || "User";
+let currentUsername = localStorage.getItem("NitroOS_username") || "User";
 let focusedWindow = null;
 
 function removeIdRecursively(obj) {
@@ -691,7 +691,7 @@ let fileSystem = {
   Photos: {},
   TextEditor: {
     "example.txt":
-      "This is an example text file.\n\nYou can edit this file using the Text Editor app.\n\nTry creating your own files by:\n1. Opening the Text Editor\n2. Writing your content\n3. Clicking Save As and entering a filename\n\nHave fun exploring NautilusOS!",
+      "This is an example text file.\n\nYou can edit this file using the Text Editor app.\n\nTry creating your own files by:\n1. Opening the Text Editor\n2. Writing your content\n3. Clicking Save As and entering a filename\n\nHave fun exploring NitroOS!",
   },
 };
 async function saveFS(fs) {
@@ -760,7 +760,7 @@ class UserAccount {
 
 // Get all accounts from localStorage
 function getAllAccounts() {
-  const accountsData = localStorage.getItem("nautilusOS_accounts");
+  const accountsData = localStorage.getItem("NitroOS_accounts");
   if (!accountsData) {
     return [];
   }
@@ -774,7 +774,7 @@ function getAllAccounts() {
 
 // Save all accounts to localStorage
 function saveAllAccounts(accounts) {
-  localStorage.setItem("nautilusOS_accounts", JSON.stringify(accounts));
+  localStorage.setItem("NitroOS_accounts", JSON.stringify(accounts));
 }
 
 // Get account by username
@@ -858,9 +858,9 @@ function migrateToMultiUserSystem() {
   if (accounts.length > 0) return;
 
   // Check if old system has a user
-  const oldUsername = localStorage.getItem("nautilusOS_username");
-  const oldPassword = localStorage.getItem("nautilusOS_password");
-  const oldIsPasswordless = localStorage.getItem("nautilusOS_isPasswordless") === "true";
+  const oldUsername = localStorage.getItem("NitroOS_username");
+  const oldPassword = localStorage.getItem("NitroOS_password");
+  const oldIsPasswordless = localStorage.getItem("NitroOS_isPasswordless") === "true";
 
   if (oldUsername) {
     // Create account from old system as superuser
@@ -875,10 +875,10 @@ function migrateToMultiUserSystem() {
   }
 }
 
-let loginStartTime = localStorage.getItem("nautilusOS_bootTime");
+let loginStartTime = localStorage.getItem("NitroOS_bootTime");
 if (!loginStartTime) {
   loginStartTime = Date.now();
-  localStorage.setItem("nautilusOS_bootTime", loginStartTime);
+  localStorage.setItem("NitroOS_bootTime", loginStartTime);
 } else {
   loginStartTime = parseInt(loginStartTime, 10);
 }
@@ -898,7 +898,7 @@ function checkFileProtocol(title = null) {
       title === "Visual Studio Code"
     );
     if (shouldShowToast && !hasShownFileProtocolToast) {
-      showToast("This feature doesn't work on file:// protocol. Please run NautilusOS from a web server.", "fa-exclamation-triangle");
+      showToast("This feature doesn't work on file:// protocol. Please run NitroOS from a web server.", "fa-exclamation-triangle");
       hasShownFileProtocolToast = true;
     }
     return false;
@@ -955,7 +955,7 @@ function closeToast(btn) {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
-  const savedBootChoice = localStorage.getItem("nautilusOS_bootChoice");
+  const savedBootChoice = localStorage.getItem("NitroOS_bootChoice");
   if (savedBootChoice !== null) {
     bootSelectedIndex = parseInt(savedBootChoice, 10);
     selectBoot();
@@ -974,7 +974,7 @@ const appMetadata = {
   whatsnew: { name: "What's New", icon: "fa-star", preinstalled: true },
   appstore: { name: "App Store", icon: "fa-store", preinstalled: true },
   calculator: { name: "Calculator", icon: "fa-calculator", preinstalled: true },
-  browser: { name: "Nautilus Browser", icon: "fa-globe", preinstalled: true },
+  browser: { name: "Nitro OS Browser", icon: "fa-globe", preinstalled: true },
   cloaking: { name: "Cloaking", icon: "fa-mask", preinstalled: true },
   achievements: { name: "Achievements", icon: "fa-trophy", preinstalled: true },
   python: { name: "Python Interpreter", icon: "fa-code", preinstalled: true },
@@ -1018,13 +1018,13 @@ const appMetadata = {
     icon: "fa-brain",
     preinstalled: true,
   },
-  "nautilus-ai": {
-    name: "Nautilus AI Assistant",
+  "Nitro OS-ai": {
+    name: "Nitro OS AI Assistant",
     icon: "fa-robot",
     preinstalled: true,
   },
   "about": {
-    name: "About NautilusOS",
+    name: "About NitroOS",
     icon: "fa-info-circle",
     preinstalled: true,
   },
@@ -1211,7 +1211,7 @@ function ensureSnapSettingsDefaults() {
 }
 
 function loadSnapSettings() {
-  const saved = localStorage.getItem("nautilusOS_snapSettings");
+  const saved = localStorage.getItem("NitroOS_snapSettings");
   if (saved) {
     try {
       snapSettings = JSON.parse(saved);
@@ -1224,7 +1224,7 @@ function loadSnapSettings() {
 
 function saveSnapSettings() {
   if (!snapSettings) return;
-  localStorage.setItem("nautilusOS_snapSettings", JSON.stringify(snapSettings));
+  localStorage.setItem("NitroOS_snapSettings", JSON.stringify(snapSettings));
 }
 
 function initializeSnapOverlay() {
@@ -2019,7 +2019,7 @@ function startBootCountdown() {
 }
 
 function selectBoot() {
-  localStorage.setItem("nautilusOS_bootChoice", bootSelectedIndex);
+  localStorage.setItem("NitroOS_bootChoice", bootSelectedIndex);
 
   // Request fullscreen on boot
   if (document.documentElement.requestFullscreen) {
@@ -2040,7 +2040,7 @@ function startBootSequence() {
 
   if (bootSelectedIndex === 1) {
     messages = [
-      "Starting boot sequence for NautilusOS (Command Line)...",
+      "Starting boot sequence for NitroOS (Command Line)...",
       "Initializing command-line interface...",
       "Loading system utilities...",
       "- bash shell v5.1",
@@ -2052,7 +2052,7 @@ function startBootSequence() {
     ];
   } else {
     messages = [
-      "Starting boot sequence for NautilusOS...",
+      "Starting boot sequence for NitroOS...",
       "Running startup functions...",
       "- startLoginClock()",
       "- updateLoginClock()",
@@ -2097,7 +2097,7 @@ function startBootSequence() {
             }, 500);
           } else {
             const setupComplete = localStorage.getItem(
-              "nautilusOS_setupComplete"
+              "NitroOS_setupComplete"
             );
 
             if (!setupComplete) {
@@ -2112,7 +2112,7 @@ function startBootSequence() {
               setTimeout(() => {
                 console.log(`[BOOT LOG] ${new Date().toISOString()}: Showing login screen`);
                 const savedUsername = localStorage.getItem(
-                  "nautilusOS_username"
+                  "NitroOS_username"
                 );
                 if (savedUsername) {
                   document.getElementById("username").value = savedUsername;
@@ -2138,7 +2138,7 @@ function generateFileTree(fs, prefix = "", isLast = true) {
 
   entries.forEach((entry, index) => {
     const isLastEntry = index === entries.length - 1;
-    const connector = isLastEntry ? "└── " : "├── ";
+    const connector = isLastEntry ? "â””â”€â”€ " : "â”œâ”€â”€ ";
     const isFolder = typeof fs[entry] === "object";
     const icon = isFolder
       ? '<i class="fas fa-folder"></i>'
@@ -2146,7 +2146,7 @@ function generateFileTree(fs, prefix = "", isLast = true) {
     result += `${prefix}${connector}${icon} ${entry}\n`;
 
     if (isFolder && Object.keys(fs[entry]).length > 0) {
-      const newPrefix = prefix + (isLastEntry ? "    " : "│   ");
+      const newPrefix = prefix + (isLastEntry ? "    " : "â”‚   ");
       result += generateFileTree(fs[entry], newPrefix, isLastEntry);
     }
   });
@@ -2162,7 +2162,7 @@ function handleCLIInput(e) {
 
     const cmdLine = document.createElement("div");
     cmdLine.className = "cli-line";
-    cmdLine.innerHTML = `<span class="cli-prompt">user@nautilusos:~$ </span>${command}`;
+    cmdLine.innerHTML = `<span class="cli-prompt">user@NitroOS:~$ </span>${command}`;
     terminal.insertBefore(cmdLine, terminal.lastElementChild);
 
     const output = document.createElement("div");
@@ -2200,7 +2200,7 @@ function handleCLIInput(e) {
       ];
       output.innerHTML =
         '<span style="color: var(--accent);">Installed Applications:</span><br>' +
-        appList.map((app) => `  • ${app}`).join("<br>");
+        appList.map((app) => `  â€¢ ${app}`).join("<br>");
     } else if (command === "themes") {
       const themeList = ["Dark Theme (Default)"];
       if (installedThemes.length > 0) {
@@ -2212,17 +2212,17 @@ function handleCLIInput(e) {
       }
       output.innerHTML =
         '<span style="color: var(--accent);">Installed Themes:</span><br>' +
-        themeList.map((theme) => `  • ${theme}`).join("<br>");
+        themeList.map((theme) => `  â€¢ ${theme}`).join("<br>");
     } else if (command === "whoami") {
       output.textContent = "User";
     } else if (command === "reset-boot") {
-      localStorage.removeItem("nautilusOS_bootChoice");
+      localStorage.removeItem("NitroOS_bootChoice");
       output.innerHTML =
-        '<span style="color: #4ade80;">✓ Bootloader preferences reset successfully</span><br>' +
+        '<span style="color: #4ade80;">âœ“ Bootloader preferences reset successfully</span><br>' +
         "The bootloader menu will appear on next page reload.";
     } else if (command === "clear") {
       terminal.innerHTML = `
-                      <div class="cli-line" style="color: var(--accent);">NautilusOS Command Line Interface v1.5</div>
+                      <div class="cli-line" style="color: var(--accent);">NitroOS Command Line Interface v1.5</div>
                       <div class="cli-line" style="color: #888; margin-bottom: 1rem;">Type 'help' for available commands, 'gui' to switch to graphical mode</div>
                   `;
     } else if (command === "date") {
@@ -2238,7 +2238,7 @@ function handleCLIInput(e) {
           cliMode.style.opacity = "1";
 
           const setupComplete = localStorage.getItem(
-            "nautilusOS_setupComplete"
+            "NitroOS_setupComplete"
           );
 
           if (!setupComplete) {
@@ -2248,7 +2248,7 @@ function handleCLIInput(e) {
               setup.style.opacity = "1";
             }, 50);
           } else {
-            const savedUsername = localStorage.getItem("nautilusOS_username");
+            const savedUsername = localStorage.getItem("NitroOS_username");
             if (savedUsername) {
               document.getElementById("username").value = savedUsername;
             }
@@ -2342,9 +2342,9 @@ function login() {
 
   if (!account) {
     // Fallback to old system for backwards compatibility
-    const savedUsername = localStorage.getItem("nautilusOS_username");
-    const savedPassword = localStorage.getItem("nautilusOS_password");
-    const isPasswordless = localStorage.getItem("nautilusOS_isPasswordless") === "true";
+    const savedUsername = localStorage.getItem("NitroOS_username");
+    const savedPassword = localStorage.getItem("NitroOS_password");
+    const isPasswordless = localStorage.getItem("NitroOS_isPasswordless") === "true";
 
     if (!username) {
       showToast("Please enter username", "fa-exclamation-circle");
@@ -2470,7 +2470,7 @@ function login() {
         }, 1000);
       }
 
-      const showWhatsNew = localStorage.getItem("nautilusOS_showWhatsNew");
+      const showWhatsNew = localStorage.getItem("NitroOS_showWhatsNew");
       if (showWhatsNew === null || showWhatsNew === "true") {
         console.log(`[LOGIN LOG] ${new Date().toISOString()}: Opening What's New app`);
         setTimeout(() => {
@@ -3376,7 +3376,7 @@ function saveToDevice() {
 }
 
 function resetBootloader() {
-  localStorage.removeItem("nautilusOS_bootChoice");
+  localStorage.removeItem("NitroOS_bootChoice");
   showToast(
     "Boot preference cleared. The bootloader will appear on next reload.",
     "fa-redo"
@@ -3397,7 +3397,7 @@ function openApp(appName, editorContent = "", filename = "") {
   }
 
   // Handle installed community apps
-  const communityApps = JSON.parse(localStorage.getItem('nautilusOS_communityApps') || '{}');
+  const communityApps = JSON.parse(localStorage.getItem('NitroOS_communityApps') || '{}');
   if (communityApps[appName]) {
     const appData = communityApps[appName];
     // Create a floating window for the installed app
@@ -3416,16 +3416,16 @@ function openApp(appName, editorContent = "", filename = "") {
     );
   }
   const sameBackgroundSetting = localStorage.getItem(
-    "nautilusOS_useSameBackground"
+    "NitroOS_useSameBackground"
   );
   const useSameBackground =
     sameBackgroundSetting === null || sameBackgroundSetting === "true";
-  const hasWallpaper = !!localStorage.getItem("nautilusOS_wallpaper");
+  const hasWallpaper = !!localStorage.getItem("NitroOS_wallpaper");
   const hasLoginWallpaper = !!localStorage.getItem(
-    "nautilusOS_loginBackground"
+    "NitroOS_loginBackground"
   );
   const hasProfilePicture = !!localStorage.getItem(
-    "nautilusOS_profilePicture"
+    "NitroOS_profilePicture"
   );
   const apps = {
     files: {
@@ -3498,10 +3498,10 @@ function openApp(appName, editorContent = "", filename = "") {
       icon: "fas fa-terminal",
       content: `
               <div class="terminal" id="terminalContent">
-                  <div class="terminal-line" style="color: var(--accent);">NautilusOS Terminal v1.5</div>
+                  <div class="terminal-line" style="color: var(--accent);">NitroOS Terminal v1.5</div>
                   <div class="terminal-line" style="color: #888; margin-bottom: 1rem;">Type 'help' for available commands</div>
                   <div class="terminal-line">
-                      <span class="terminal-prompt">user@nautilusos:~$ </span><input type="text" class="terminal-input" id="terminalInput" onkeypress="handleTerminalInput(event)">
+                      <span class="terminal-prompt">user@NitroOS:~$ </span><input type="text" class="terminal-input" id="terminalInput" onkeypress="handleTerminalInput(event)">
                   </div>
               </div>
           `,
@@ -3546,15 +3546,15 @@ function openApp(appName, editorContent = "", filename = "") {
       height: 600,
     },
     browser: {
-      title: "Nautilus Browser",
+      title: "Nitro OS Browser",
       icon: "fas fa-globe",
       content: (() => {
-        if (!checkFileProtocol("Nautilus Browser")) {
+        if (!checkFileProtocol("Nitro OS Browser")) {
           return `
             <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 3rem; background: rgba(10, 14, 26, 0.8);">
               <i class="fas fa-exclamation-triangle" style="font-size: 5rem; color: var(--error-red); margin-bottom: 2rem;"></i>
               <h2 style="margin-bottom: 1rem; color: var(--text-primary);">Browser Unavailable</h2>
-              <p style="color: var(--text-secondary); text-align: center; max-width: 400px;">The browser doesn't work on file:// protocol. Please run NautilusOS from a web server to use this feature.</p>
+              <p style="color: var(--text-secondary); text-align: center; max-width: 400px;">The browser doesn't work on file:// protocol. Please run NitroOS from a web server to use this feature.</p>
             </div>
           `;
         }
@@ -3669,10 +3669,10 @@ function openApp(appName, editorContent = "", filename = "") {
                         </div>
                         <div class="cloaking-preview-tab" id="cloakPreview">
                             <img class="cloaking-preview-favicon" id="previewFavicon"
-src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='75' font-size=85' fill='white'%3E🌐︎%3C/text%3E%3C/svg%3E"
+src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='75' font-size=85' fill='white'%3EðŸŒï¸Ž%3C/text%3E%3C/svg%3E"
 alt="favicon">
 
-                            <span class="cloaking-preview-title" id="previewTitle">NautilusOS</span>
+                            <span class="cloaking-preview-title" id="previewTitle">NitroOS</span>
                         </div>
                     </div>
                     
@@ -3730,9 +3730,9 @@ alt="favicon">
                         <div class="cloaking-preview-tab" id="clickoffPreview">
                             <i class="fas fa-globe" style="font-size: 1.2rem; color: var(--accent); margin-right: 0.5rem;"></i>
                             <img class="cloaking-preview-favicon" id="clickoffPreviewFavicon"
-                                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='75' font-size='85' fill='white'%3E🌐︎%3C/text%3E%3C/svg%3E"
+                                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='75' font-size='85' fill='white'%3EðŸŒï¸Ž%3C/text%3E%3C/svg%3E"
                                 alt="favicon">
-                            <span class="cloaking-preview-title" id="clickoffPreviewTitle">NautilusOS</span>
+                            <span class="cloaking-preview-title" id="clickoffPreviewTitle">NitroOS</span>
                         </div>
                     </div>
 
@@ -3985,7 +3985,7 @@ alt="favicon">
                             </div>
                             <div class="cloaking-status-text">
                                 <div class="cloaking-status-title">Screen Monitoring Detection</div>
-                                <div class="cloaking-status-desc">${cloakingConfig.antiScreenMonitoring ? "Enabled - NautilusOS will black out when you switch tabs, preventing monitering software from viewing Nautilus" : "Disabled"}</div>
+                                <div class="cloaking-status-desc">${cloakingConfig.antiScreenMonitoring ? "Enabled - NitroOS will black out when you switch tabs, preventing monitering software from viewing Nitro OS" : "Disabled"}</div>
                             </div>
                             <div class="toggle-switch ${cloakingConfig.antiScreenMonitoring ? "active" : ""}" id="antiScreenMonitoringToggle" onclick="toggleAntiScreenMonitoring()"></div>
                         </div>
@@ -4022,7 +4022,7 @@ alt="favicon">
                                 >
                                 <span class="cloaking-slider-value" id="antiMonitorDelayValue">${cloakingConfig.antiMonitorDelay}ms</span>
                             </div>
-                            <div class="cloaking-hint">How long NautilusOS stays blacked out after you switch back to this tab (delays unblacking.) Helpful if you cycle through tabs</div>
+                            <div class="cloaking-hint">How long NitroOS stays blacked out after you switch back to this tab (delays unblacking.) Helpful if you cycle through tabs</div>
                         </div>
                     </div>
                     
@@ -4228,7 +4228,7 @@ alt="favicon">
                                 <div class="settings-item-desc">Open the What's New app automatically after logging in</div>
                             </div>
                             <div class="toggle-switch ${localStorage.getItem(
-          "nautilusOS_showWhatsNew"
+          "NitroOS_showWhatsNew"
         ) !== "false"
           ? "active"
           : ""
@@ -4319,7 +4319,7 @@ alt="favicon">
                                 <div class="settings-item-title">Full Taskbar</div>
                                 <div class="settings-item-desc">Stretch the taskbar to the full width of the screen (Windows style)</div>
                             </div>
-                            <div class="toggle-switch ${localStorage.getItem('nautilusOS_taskbarStyle') === 'full' ? 'active' : ''}" 
+                            <div class="toggle-switch ${localStorage.getItem('NitroOS_taskbarStyle') === 'full' ? 'active' : ''}" 
                                 onclick="toggleTaskbarStyle(); this.classList.toggle('active');"></div>
                         </div>
                     </div>
@@ -4371,7 +4371,7 @@ alt="favicon">
                                 <div class="settings-empty">
                                     <i class="fas fa-paint-brush"></i>
                                     <h3>No Themes Installed</h3>
-                                    <p>Visit the App Store to browse and install custom themes for NautilusOS.</p>
+                                    <p>Visit the App Store to browse and install custom themes for NitroOS.</p>
                                     <button class="settings-action-btn" onclick="hideContextMenu(); openApp('appstore'); setTimeout(() => { const themesBtn = document.querySelector('.appstore-section:nth-child(2)'); if(themesBtn) switchAppStoreSection('themes', themesBtn); }, 100);">
                                         <i class="fas fa-store"></i> Open App Store
                                     </button>
@@ -4589,7 +4589,7 @@ alt="favicon">
                                 <div class="settings-item-title">Bypass File Protocol Warnings</div>
                                 <div class="settings-item-desc">
                                     Allow experimental browser features on file:// protocol. By enabling this, you agree to report any bugs as GitHub issues.
-                                    <a href="https://github.com/nautilus-os/NautilusOS/issues" target="_blank" style="color: var(--primary-blue); text-decoration: underline;">Report issues here</a>
+                                    <a href="https://github.com/Nitro OS-os/NitroOS/issues" target="_blank" style="color: var(--primary-blue); text-decoration: underline;">Report issues here</a>
                                 </div>
                             </div>
                             <div class="toggle-switch ${settings.bypassFileProtocolWarnings ? "active" : ""
@@ -4743,7 +4743,7 @@ alt="favicon">
       content: (() => {
         // Base (static) help topics we always want present
         const baseTopics = [
-          { id: 'welcome', icon: 'fa-info-circle', title: 'Welcome', preview: 'Introduction to NautilusOS' },
+          { id: 'welcome', icon: 'fa-info-circle', title: 'Welcome', preview: 'Introduction to NitroOS' },
           { id: 'cloaking', icon: 'fa-mask', title: 'Cloaking', preview: 'Tab disguise features' },
           { id: 'boot', icon: 'fa-power-off', title: 'Boot Options', preview: 'Graphical vs command-line' },
           { id: 'apps', icon: 'fa-th', title: 'Applications', preview: 'Built-in apps guide' },
@@ -4809,13 +4809,13 @@ alt="favicon">
       height: 600,
     },
     whatsnew: {
-      title: "What's New in NautilusOS",
+      title: "What's New in NitroOS",
       icon: "fas fa-star",
       content: `
               <div class="whats-new-content">
                   <center>
                   <div class="whats-new-header">
-                      <h1 style="text-align: center !important; font-size: 2rem; margin-bottom: 0.5rem; line-height: 1.2;">Welcome to NautilusOS <br>v1.5! What's new?</h1>
+                      <h1 style="text-align: center !important; font-size: 2rem; margin-bottom: 0.5rem; line-height: 1.2;">Welcome to NitroOS <br>v1.5! What's new?</h1>
                       <p>AI Assistant, 3 Browsers, More Themes, VS Code, Window Snapping, Games, and more!</p>
                   </div>
                   </center>
@@ -4859,7 +4859,7 @@ alt="favicon">
                           </div>
                           <div class="carousel-content">
                               <h2>Multiple Boot Options</h2>
-                              <p>Choose between graphical mode or command-line interface on startup. Your preference is remembered, giving you full control over your NautilusOS experience.</p>
+                              <p>Choose between graphical mode or command-line interface on startup. Your preference is remembered, giving you full control over your NitroOS experience.</p>
                           </div>
                       </div>
 
@@ -4939,7 +4939,7 @@ alt="favicon">
                           </div>
                           <div class="carousel-content">
                               <h2>Built-in App Store</h2>
-                              <p>Discover and install new applications from the NautilusOS App Store. Browse featured themes, apps, and tools to extend your desktop experience with just a click!</p>
+                              <p>Discover and install new applications from the NitroOS App Store. Browse featured themes, apps, and tools to extend your desktop experience with just a click!</p>
                           </div>
                       </div>
 
@@ -4953,7 +4953,7 @@ alt="favicon">
                           </div>
                           <div class="carousel-content">
                               <h2>Fully Customizable</h2>
-                              <p>Personalize your experience with extensive settings. Make NautilusOS truly yours by installing different themes, changing cloaking settings, arranging desktop icons, configuring boot preferences, and more.</p>
+                              <p>Personalize your experience with extensive settings. Make NitroOS truly yours by installing different themes, changing cloaking settings, arranging desktop icons, configuring boot preferences, and more.</p>
                           </div>
                       </div>
 
@@ -5006,7 +5006,7 @@ alt="favicon">
                           </div>
                           <div class="carousel-content">
                               <h2>Built-in Web Browser</h2>
-                              <p>Browse the web without leaving NautilusOS! Full-featured browser with multiple tabs, navigation controls, and URL bar. Visit your favorite websites right from your virtual desktop.</p>
+                              <p>Browse the web without leaving NitroOS! Full-featured browser with multiple tabs, navigation controls, and URL bar. Visit your favorite websites right from your virtual desktop.</p>
                           </div>
                       </div>
 
@@ -5050,7 +5050,7 @@ alt="favicon">
     </div>
     <div class="carousel-content">
         <h2>Import & Export Profiles</h2>
-        <p>Backup your entire NautilusOS experience! Export your profile to save settings, files, apps, and themes. Import profiles to restore your setup on any device or share configurations with others.</p>
+        <p>Backup your entire NitroOS experience! Export your profile to save settings, files, apps, and themes. Import profiles to restore your setup on any device or share configurations with others.</p>
     </div>
 </div>
 
@@ -5069,7 +5069,7 @@ alt="favicon">
           </div>
           <div class="carousel-content">
               <h2>Notification Center</h2>
-              <p>Never miss important system messages! View all your notifications in one place, track their history, and clear them when you're done. Stay informed about everything happening in NautilusOS.</p>
+              <p>Never miss important system messages! View all your notifications in one place, track their history, and clear them when you're done. Stay informed about everything happening in NitroOS.</p>
           </div>
       </div>
 
@@ -5111,7 +5111,7 @@ alt="favicon">
     </div>
     <div class="carousel-content">
         <h2>Personalization & Wallpapers</h2>
-        <p>Make NautilusOS truly yours! Upload custom wallpapers for both desktop and login screen, set a profile picture to personalize your account, and choose whether to use the same background everywhere or different ones for each screen.</p>
+        <p>Make NitroOS truly yours! Upload custom wallpapers for both desktop and login screen, set a profile picture to personalize your account, and choose whether to use the same background everywhere or different ones for each screen.</p>
     </div>
 </div>
 <div class="carousel-slide" data-slide="15">
@@ -5134,7 +5134,7 @@ alt="favicon">
     </div>
     <div class="carousel-content">
         <h2>Advanced Tab Cloaking</h2>
-        <p>Stay under the radar with powerful disguise tools! Auto-rotate through multiple tab disguises, change what blocking extensions see when you're not on Nautilus, prevent remote tab closing, configure panic keys for instant redirects, and more!</p>
+        <p>Stay under the radar with powerful disguise tools! Auto-rotate through multiple tab disguises, change what blocking extensions see when you're not on Nitro OS, prevent remote tab closing, configure panic keys for instant redirects, and more!</p>
     </div>
 </div>
 
@@ -5153,8 +5153,8 @@ alt="favicon">
         </div>
     </div>
     <div class="carousel-content">
-        <h2>Nautilus AI Assistant</h2>
-        <p>Meet your new intelligent companion! The Nautilus AI Assistant helps you with tasks, answers questions, and makes your NautilusOS experience smarter. Powered by advanced AI technology right in your browser.</p>
+        <h2>Nitro OS AI Assistant</h2>
+        <p>Meet your new intelligent companion! The Nitro OS AI Assistant helps you with tasks, answers questions, and makes your NitroOS experience smarter. Powered by advanced AI technology right in your browser.</p>
     </div>
 </div>
 
@@ -5174,7 +5174,7 @@ alt="favicon">
     </div>
     <div class="carousel-content">
         <h2>3 Browser Options</h2>
-        <p>Choose your browsing experience! Nautilus Browser for quick access, Helios Browser for a premium experience, and UV for advanced unblocking. Each browser offers unique features tailored to your needs.</p>
+        <p>Choose your browsing experience! Nitro OS Browser for quick access, Helios Browser for a premium experience, and UV for advanced unblocking. Each browser offers unique features tailored to your needs.</p>
     </div>
 </div>
 
@@ -5296,7 +5296,7 @@ alt="favicon">
                   <div class="whats-new-footer">
                       <div class="footer-card">
                           <h3><i class="fas fa-question-circle"></i> Need Help?</h3>
-                          <p>Check out our comprehensive help guide to learn more about all the features and keyboard shortcuts available in NautilusOS.</p>
+                          <p>Check out our comprehensive help guide to learn more about all the features and keyboard shortcuts available in NitroOS.</p>
                           <a href="#" onclick="event.preventDefault(); hideContextMenu(); openApp('help')">
                               Open Help <i class="fas fa-arrow-right"></i>
                           </a>
@@ -5304,8 +5304,8 @@ alt="favicon">
 
                       <div class="footer-card">
                           <h3><i class="fas fa-code"></i> Open Source</h3>
-                          <p>NautilusOS is crafted with care by <strong>dinguschan</strong>. Built with vanilla HTML, CSS, and JavaScript - no frameworks needed!</p>
-                          <a href="https://github.com/dinguschan-owo/NautilusOS" onclick="event.stopPropagation()">
+                          <p>NitroOS is crafted with care by <strong>dinguschan</strong>. Built with vanilla HTML, CSS, and JavaScript - no frameworks needed!</p>
+                          <a href="https://github.com/dinguschan-owo/NitroOS" onclick="event.stopPropagation()">
                               View on GitHub <i class="fas fa-external-link-alt"></i>
                           </a>
                       </div>
@@ -5316,7 +5316,7 @@ alt="favicon">
       height: 600,
     },
     about: {
-      title: "About NautilusOS",
+      title: "About NitroOS",
       icon: "fas fa-info-circle",
       content: `
         <div class="about-app-container" style="padding: 1.75rem 1.25rem 4rem; max-height: 80vh; overflow: auto; display: flex; flex-direction: column; box-sizing: border-box;">
@@ -5324,10 +5324,10 @@ alt="favicon">
             <div style="width: 100px; height: 100px; background: linear-gradient(135deg, var(--accent), var(--accent-hover)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; animation: float 3s ease-in-out infinite;">
               <i class="fas fa-fish" style="font-size: 3rem; color: var(--bg-primary);"></i>
             </div>
-            <h1 style="font-size: 2rem; margin-bottom: 0; color: var(--text-primary); font-family: fontb; text-align: center; width: 100%;">NautilusOS</h1>
+            <h1 style="font-size: 2rem; margin-bottom: 0; color: var(--text-primary); font-family: fontb; text-align: center; width: 100%;">NitroOS</h1>
             <p style="color: var(--text-secondary); font-size: 1rem; margin: 0; text-align: center; width: 100%;">Version 1.5</p>
             <p style="color: var(--text-secondary); font-size: 0.9rem; max-width:700px; margin: 1rem auto 0; line-height:1.6; text-align: center;">
-              A beautiful, fully-featured web-based operating system experience. Built with vanilla HTML, CSS, and JavaScript — no frameworks needed! NautilusOS brings you a complete desktop environment right in your browser, with file management, multiple apps, themes, and more.
+              A beautiful, fully-featured web-based operating system experience. Built with vanilla HTML, CSS, and JavaScript â€” no frameworks needed! NitroOS brings you a complete desktop environment right in your browser, with file management, multiple apps, themes, and more.
             </p>
           </div>
 
@@ -5429,7 +5429,7 @@ alt="favicon">
                 <div class="dev-info" id="devinfo-lanefiedler731" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background: rgba(21, 25, 35, 0.5);">
                   <div style="padding: 1rem; border-top: 1px solid var(--border);">
                     <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.6;">
-                      A talented contributor who has helped expand NautilusOS with new features, improvements, and bug fixes. 
+                      A talented contributor who has helped expand NitroOS with new features, improvements, and bug fixes. 
                       Passionate about creating great user experiences and pushing the boundaries of web-based applications.
                     </p>
                     <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem;">
@@ -5474,7 +5474,7 @@ alt="favicon">
               <i class="fas fa-hands-helping" style="color: var(--accent);"></i> Contributors
             </h2>
             <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
-              Special thanks to our contributors who help improve NautilusOS!
+              Special thanks to our contributors who help improve NitroOS!
             </p>
 
             <div class="contributors-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
@@ -5530,10 +5530,10 @@ alt="favicon">
 
           <div class="about-footer" style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1rem 1rem 0.5rem; border-top: 1px solid var(--border); margin-top: auto; background: transparent;">
             <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.75rem; text-align: center;">
-              Made with <i class="fas fa-heart" style="color: #ef4444;"></i> by the NautilusOS team
+              Made with <i class="fas fa-heart" style="color: #ef4444;"></i> by the NitroOS team
             </p>
             <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-              <a href="https://github.com/nautilus-os/NautilusOS" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: rgba(125, 211, 192, 0.15); border: 1px solid rgba(125, 211, 192, 0.3); border-radius: 8px; color: var(--text-primary); text-decoration: none; font-size: 0.85rem; transition: all 0.2s ease;"
+              <a href="https://github.com/Nitro OS-os/NitroOS" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: rgba(125, 211, 192, 0.15); border: 1px solid rgba(125, 211, 192, 0.3); border-radius: 8px; color: var(--text-primary); text-decoration: none; font-size: 0.85rem; transition: all 0.2s ease;"
                    onmouseover="this.style.background='rgba(125, 211, 192, 0.25)'" onmouseout="this.style.background='rgba(125, 211, 192, 0.15)'">
                 <i class="fab fa-github"></i> View on GitHub
               </a>
@@ -5560,7 +5560,7 @@ alt="favicon">
                   <div class="calculator-buttons">
                       <button class="calculator-btn clear" onclick="calcClear()">C</button>
                       <button class="calculator-btn operator" onclick="calcInput('/')">/</button>
-                      <button class="calculator-btn operator" onclick="calcInput('*')">×</button>
+                      <button class="calculator-btn operator" onclick="calcInput('*')">Ã—</button>
       <button class="calculator-btn operator" onclick="calcBackspace()"><i class="fas fa-backspace"></i></button>
 
                       <button class="calculator-btn" onclick="calcInput('7')">7</button>
@@ -5615,7 +5615,7 @@ alt="favicon">
                           </div>
                           <textarea class="python-code-editor" id="pythonCodeEditor" placeholder="# Write your Python code here
 # Example:
-print('Hello from NautilusOS!')
+print('Hello from NitroOS!')
 
 # Basic operations
 x = 10
@@ -5659,7 +5659,7 @@ print(f'Sum: {sum(numbers)}')
             <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 3rem; background: rgba(10, 14, 26, 0.8);">
               <i class="fas fa-exclamation-triangle" style="font-size: 5rem; color: var(--error-red); margin-bottom: 2rem;"></i>
               <h2 style="margin-bottom: 1rem; color: var(--text-primary);">Ultraviolet Unavailable</h2>
-              <p style="color: var(--text-secondary); text-align: center; max-width: 400px;">Ultraviolet doesn't work on file:// protocol. Please run NautilusOS from a web server to use this feature.</p>
+              <p style="color: var(--text-secondary); text-align: center; max-width: 400px;">Ultraviolet doesn't work on file:// protocol. Please run NitroOS from a web server to use this feature.</p>
             </div>
           `;
         }
@@ -5682,7 +5682,7 @@ print(f'Sum: {sum(numbers)}')
             <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 3rem; background: rgba(10, 14, 26, 0.8);">
               <i class="fas fa-exclamation-triangle" style="font-size: 5rem; color: var(--error-red); margin-bottom: 2rem;"></i>
               <h2 style="margin-bottom: 1rem; color: var(--text-primary);">VS Code Unavailable</h2>
-              <p style="color: var(--text-secondary); text-align: center; max-width: 400px;">Visual Studio Code doesn't work on file:// protocol. Please run NautilusOS from a web server to use this feature.</p>
+              <p style="color: var(--text-secondary); text-align: center; max-width: 400px;">Visual Studio Code doesn't work on file:// protocol. Please run NitroOS from a web server to use this feature.</p>
             </div>
           `;
         }
@@ -5733,7 +5733,7 @@ print(f'Sum: {sum(numbers)}')
             <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 3rem; background: rgba(10, 14, 26, 0.8);">
               <i class="fas fa-exclamation-triangle" style="font-size: 5rem; color: var(--error-red); margin-bottom: 2rem;"></i>
               <h2 style="margin-bottom: 1rem; color: var(--text-primary);">Helios Unavailable</h2>
-              <p style="color: var(--text-secondary); text-align: center; max-width: 400px;">Helios Browser doesn't work on file:// protocol. Please run NautilusOS from a web server to use this feature.</p>
+              <p style="color: var(--text-secondary); text-align: center; max-width: 400px;">Helios Browser doesn't work on file:// protocol. Please run NitroOS from a web server to use this feature.</p>
             </div>
           `;
         }
@@ -5775,7 +5775,7 @@ print(f'Sum: {sum(numbers)}')
     <div class="appstore-main" id="appstoreMain">
         <div class="appstore-header">
             <h2>Themes</h2>
-            <p>Customize your NautilusOS experience</p>
+            <p>Customize your NitroOS experience</p>
         </div>
         <div class="appstore-grid">
             <div class="appstore-item">
@@ -5783,7 +5783,7 @@ print(f'Sum: {sum(numbers)}')
                     <i class="fas fa-moon"></i>
                 </div>
                 <div class="appstore-item-name">Dark Theme by dinguschan</div>
-                <div class="appstore-item-desc">The default NautilusOS theme. Sleek dark interface with teal accents,
+                <div class="appstore-item-desc">The default NitroOS theme. Sleek dark interface with teal accents,
                     perfect for extended use and reducing eye strain.</div>
                 <button class="appstore-item-btn installed" style="opacity: 0.6; cursor: not-allowed;" disabled>
                     Installed (Default)
@@ -6094,16 +6094,16 @@ print(f'Sum: {sum(numbers)}')
       width: 850,
       height: 600,
     },
-    "nautilus-ai": {
-      title: "Nautilus AI Assistant",
+    "Nitro OS-ai": {
+      title: "Nitro OS AI Assistant",
       icon: "fas fa-robot",
       content: `
-        <div id="nautilusAiContainer" style="display: flex; flex-direction: column; height: 100%; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+        <div id="NitroAiContainer" style="display: flex; flex-direction: column; height: 100%; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
           <div style="background: rgba(15, 23, 42, 0.9); border-bottom: 2px solid rgba(125, 211, 192, 0.3); padding: 15px 20px;">
             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
               <i class="fas fa-robot" style="color: var(--accent); font-size: 24px;"></i>
               <div>
-                <h2 style="color: var(--accent); margin: 0; font-size: 18px;">Nautilus AI Assistant</h2>
+                <h2 style="color: var(--accent); margin: 0; font-size: 18px;">Nitro OS AI Assistant</h2>
                 <div style="color: #94a3b8; font-size: 11px; margin-top: 2px;">by lanefiedler-731 | Powered by WebLLM</div>
               </div>
             </div>
@@ -6135,7 +6135,7 @@ print(f'Sum: {sum(numbers)}')
               <div style="display: flex; align-items: center; gap: 8px;">
                 <i class="fas fa-cogs" style="color: var(--accent);"></i>
                 <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                  <input type="checkbox" id="aiAutomationToggle" checked style="cursor: pointer;" onchange="nautilusAI.toolsEnabled = this.checked; showToast(this.checked ? 'OS Automation Enabled' : 'OS Automation Disabled', 'fa-cogs');">
+                  <input type="checkbox" id="aiAutomationToggle" checked style="cursor: pointer;" onchange="nitroAI.toolsEnabled = this.checked; showToast(this.checked ? 'OS Automation Enabled' : 'OS Automation Disabled', 'fa-cogs');">
                   <span style="color: var(--accent); font-weight: bold;"> Automation</span>
                 </label>
               </div>
@@ -6146,14 +6146,14 @@ print(f'Sum: {sum(numbers)}')
             <div style="background: rgba(125, 211, 192, 0.1); border: 1px solid rgba(125, 211, 192, 0.3); border-radius: 10px; padding: 15px;">
               <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
                 <i class="fas fa-robot" style="color: var(--accent); font-size: 18px;"></i>
-                <strong style="color: var(--accent);">Nautilus AI</strong>
+                <strong style="color: var(--accent);">Nitro OS AI</strong>
               </div>
               <div style="color: #cbd5e1; line-height: 1.6;">
-                Hello! I'm your Nautilus AI Assistant. I can help you understand and navigate NautilusOS.<br><br>
+                Hello! I'm your Nitro OS AI Assistant. I can help you understand and navigate NitroOS.<br><br>
                 <strong style="color: var(--accent);"><i class="fas fa-brain"></i> Model: Smarty (Qwen3-0.6B)</strong><br>
                 Advanced reasoning with thinking mode enabled. Switch models in the dropdown if needed.<br><br>
                 <strong style="color: var(--accent);"><i class="fa-solid fa-robot"></i> OS Automation Enabled!</strong><br>
-                I can control NautilusOS for you! I can open apps, run terminal commands, manage files, change settings, and more. Just ask me to do something and I'll request your approval before taking action.<br><br>
+                I can control NitroOS for you! I can open apps, run terminal commands, manage files, change settings, and more. Just ask me to do something and I'll request your approval before taking action.<br><br>
                 <strong style="color: var(--accent);"><i class="fa-solid fa-cloud"></i> Thinking Mode Active!</strong><br>
                 For complex tasks, I'll show my reasoning process in a collapsible "Thinking" section.<br><br>
                 Try: "Open calculator" or "Change theme to blue"
@@ -6163,7 +6163,7 @@ print(f'Sum: {sum(numbers)}')
           
           <div style="background: rgba(15, 23, 42, 0.9); border-top: 2px solid rgba(125, 211, 192, 0.3); padding: 15px 20px;">
             <div style="display: flex; gap: 10px;">
-              <textarea id="aiInput" placeholder="Ask me anything about NautilusOS..." style="flex: 1; background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(125, 211, 192, 0.3); border-radius: 8px; padding: 12px; color: #e2e8f0; font-size: 14px; resize: none; font-family: inherit; min-height: 25px; max-height: 150px;" rows="1"></textarea>
+              <textarea id="aiInput" placeholder="Ask me anything about NitroOS..." style="flex: 1; background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(125, 211, 192, 0.3); border-radius: 8px; padding: 12px; color: #e2e8f0; font-size: 14px; resize: none; font-family: inherit; min-height: 25px; max-height: 150px;" rows="1"></textarea>
               <button
   id="aiSendBtn"
   onclick="sendAiMessage()"
@@ -6190,13 +6190,13 @@ print(f'Sum: {sum(numbers)}')
 
             </div>
             <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
-              <button onclick="sendQuickQuestion('What apps are available in NautilusOS?')" style="background: rgba(125, 211, 192, 0.15); border: 1px solid rgba(125, 211, 192, 0.3); color: var(--accent); padding: 6px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='rgba(125, 211, 192, 0.25)'" onmouseout="this.style.background='rgba(125, 211, 192, 0.15)'">
+              <button onclick="sendQuickQuestion('What apps are available in NitroOS?')" style="background: rgba(125, 211, 192, 0.15); border: 1px solid rgba(125, 211, 192, 0.3); color: var(--accent); padding: 6px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='rgba(125, 211, 192, 0.25)'" onmouseout="this.style.background='rgba(125, 211, 192, 0.15)'">
                 <i class="fas fa-th"></i> Available Apps
               </button>
-              <button onclick="sendQuickQuestion('How do I manage files in NautilusOS?')" style="background: rgba(125, 211, 192, 0.15); border: 1px solid rgba(125, 211, 192, 0.3); color: var(--accent); padding: 6px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='rgba(125, 211, 192, 0.25)'" onmouseout="this.style.background='rgba(125, 211, 192, 0.15)'">
+              <button onclick="sendQuickQuestion('How do I manage files in NitroOS?')" style="background: rgba(125, 211, 192, 0.15); border: 1px solid rgba(125, 211, 192, 0.3); color: var(--accent); padding: 6px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='rgba(125, 211, 192, 0.25)'" onmouseout="this.style.background='rgba(125, 211, 192, 0.15)'">
                 <i class="fas fa-folder"></i> File Management
               </button>
-              <button onclick="sendQuickQuestion('How do I customize my NautilusOS experience?')" style="background: rgba(125, 211, 192, 0.15); border: 1px solid rgba(125, 211, 192, 0.3); color: var(--accent); padding: 6px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='rgba(125, 211, 192, 0.25)'" onmouseout="this.style.background='rgba(125, 211, 192, 0.15)'">
+              <button onclick="sendQuickQuestion('How do I customize my NitroOS experience?')" style="background: rgba(125, 211, 192, 0.15); border: 1px solid rgba(125, 211, 192, 0.3); color: var(--accent); padding: 6px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='rgba(125, 211, 192, 0.25)'" onmouseout="this.style.background='rgba(125, 211, 192, 0.15)'">
                 <i class="fas fa-palette"></i> Customization
               </button>
               <button onclick="clearAiChat()" style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #ef4444; padding: 6px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='rgba(239, 68, 68, 0.25)'" onmouseout="this.style.background='rgba(239, 68, 68, 0.15)'">
@@ -6353,7 +6353,7 @@ print(f'Sum: {sum(numbers)}')
     if (appName === "browser") {
       setTimeout(() => {
         showToast(
-          "Nautilus Browser not good enough? Check out Helios Browser and UV on the App Store!",
+          "Nitro OS Browser not good enough? Check out Helios Browser and UV on the App Store!",
           "fa-info-circle"
         );
       }, 500);
@@ -6397,9 +6397,9 @@ print(f'Sum: {sum(numbers)}')
       }, 50);
     }
 
-    if (appName === "nautilus-ai") {
+    if (appName === "Nitro OS-ai") {
       setTimeout(() => {
-        initializeNautilusAI();
+        initializeNitroAI();
       }, 50);
     }
 
@@ -6419,7 +6419,7 @@ function handleTerminalInput(e) {
 
     const cmdLine = document.createElement("div");
     cmdLine.className = "terminal-line";
-    cmdLine.innerHTML = `<span class="terminal-prompt">user@nautilusos:~$ </span>${command}`;
+    cmdLine.innerHTML = `<span class="terminal-prompt">user@NitroOS:~$ </span>${command}`;
     terminal.insertBefore(cmdLine, terminal.lastElementChild);
 
     const output = document.createElement("div");
@@ -6457,7 +6457,7 @@ function handleTerminalInput(e) {
       ];
       output.innerHTML =
         '<span style="color: var(--accent);">Installed Applications:</span><br>' +
-        appList.map((app) => `  • ${app}`).join("<br>");
+        appList.map((app) => `  â€¢ ${app}`).join("<br>");
     } else if (command === "themes") {
       const themeList = ["Dark Theme (Default)"];
       if (installedThemes.length > 0) {
@@ -6469,28 +6469,28 @@ function handleTerminalInput(e) {
       }
       output.innerHTML =
         '<span style="color: var(--accent);">Installed Themes:</span><br>' +
-        themeList.map((theme) => `  • ${theme}`).join("<br>");
+        themeList.map((theme) => `  â€¢ ${theme}`).join("<br>");
     } else if (command === "whoami") {
       output.textContent = currentUsername;
     } else if (command === "reset-boot") {
-      localStorage.removeItem("nautilusOS_bootChoice");
+      localStorage.removeItem("NitroOS_bootChoice");
       output.innerHTML =
-        '<span style="color: #4ade80;">✓ Bootloader preferences reset successfully</span><br>' +
+        '<span style="color: #4ade80;">âœ“ Bootloader preferences reset successfully</span><br>' +
         "The bootloader menu will appear on next page reload.";
     } else if (command === "refresh-cache") {
       output.innerHTML = "Submitting purge request to jsDelivr...<br>";
 
       // Asynchronously purge key files
-      fetch('https://purge.jsdelivr.net/gh/nautilus-os/community@main/files/info.json').catch(e => { });
-      fetch('https://purge.jsdelivr.net/gh/nautilus-os/community@main/apps').catch(e => { });
+      fetch('https://purge.jsdelivr.net/gh/Nitro OS-os/community@main/files/info.json').catch(e => { });
+      fetch('https://purge.jsdelivr.net/gh/Nitro OS-os/community@main/apps').catch(e => { });
 
       // We can't actually verify purge easily from client without CORS issues sometimes?
       // But the request fires.
-      output.innerHTML += '<span style="color: #4ade80;">✓ Purge request sent.</span><br>' +
+      output.innerHTML += '<span style="color: #4ade80;">âœ“ Purge request sent.</span><br>' +
         "Please wait a few moments and try reloading the store.";
     } else if (command === "clear") {
       terminal.innerHTML = `
-                      <div class="terminal-line" style="color: var(--accent);">NautilusOS Terminal v1.5</div>
+                      <div class="terminal-line" style="color: var(--accent);">NitroOS Terminal v1.5</div>
                       <div class="terminal-line" style="color: #888; margin-bottom: 1rem;">Type 'help' for available commands</div>
                   `;
     } else if (command === "date") {
@@ -6508,7 +6508,7 @@ function handleTerminalInput(e) {
     const newInputLine = document.createElement("div");
     newInputLine.className = "terminal-line";
     newInputLine.innerHTML =
-      '<span class="terminal-prompt">user@nautilusos:~$ </span><input type="text" class="terminal-input" id="terminalInput" onkeypress="handleTerminalInput(event)">';
+      '<span class="terminal-prompt">user@NitroOS:~$ </span><input type="text" class="terminal-input" id="terminalInput" onkeypress="handleTerminalInput(event)">';
 
     terminal.removeChild(terminal.lastElementChild);
     terminal.appendChild(newInputLine);
@@ -6522,9 +6522,9 @@ function handleTerminalInput(e) {
 
 function toggleSetting(setting) {
   if (setting === "showWhatsNew") {
-    const currentValue = localStorage.getItem("nautilusOS_showWhatsNew");
+    const currentValue = localStorage.getItem("NitroOS_showWhatsNew");
     const newValue = currentValue === "false" ? "true" : "false";
-    localStorage.setItem("nautilusOS_showWhatsNew", newValue);
+    localStorage.setItem("NitroOS_showWhatsNew", newValue);
 
     const toggles = document.querySelectorAll(".toggle-switch");
     toggles.forEach((toggle) => {
@@ -6636,9 +6636,9 @@ function applyUserBackgrounds() {
   const desktop = document.getElementById("desktop");
   const login = document.getElementById("login");
   const wallpaperLayer = document.querySelector(".wallpaper");
-  const wallpaperData = localStorage.getItem("nautilusOS_wallpaper");
-  const loginBackgroundData = localStorage.getItem("nautilusOS_loginBackground");
-  const sameSetting = localStorage.getItem("nautilusOS_useSameBackground");
+  const wallpaperData = localStorage.getItem("NitroOS_wallpaper");
+  const loginBackgroundData = localStorage.getItem("NitroOS_loginBackground");
+  const sameSetting = localStorage.getItem("NitroOS_useSameBackground");
   const useSame = sameSetting === null || sameSetting === "true";
   const loginData = useSame ? wallpaperData : loginBackgroundData;
 
@@ -6666,16 +6666,16 @@ function applyUserBackgrounds() {
 }
 
 function initializeAppearanceSettings() {
-  const sameSetting = localStorage.getItem("nautilusOS_useSameBackground");
+  const sameSetting = localStorage.getItem("NitroOS_useSameBackground");
   const useSame = sameSetting === null || sameSetting === "true";
   const toggle = document.getElementById("loginWallpaperToggle");
   const controls = document.getElementById("loginWallpaperControls");
   const desktopButton = document.getElementById("desktopWallpaperButton");
   const loginButton = document.getElementById("loginWallpaperButton");
   const profileButton = document.getElementById("profilePictureButton");
-  const hasWallpaper = !!localStorage.getItem("nautilusOS_wallpaper");
-  const hasLoginWallpaper = !!localStorage.getItem("nautilusOS_loginBackground");
-  const hasProfile = !!localStorage.getItem("nautilusOS_profilePicture");
+  const hasWallpaper = !!localStorage.getItem("NitroOS_wallpaper");
+  const hasLoginWallpaper = !!localStorage.getItem("NitroOS_loginBackground");
+  const hasProfile = !!localStorage.getItem("NitroOS_profilePicture");
 
   if (toggle) {
     if (useSame) {
@@ -6764,7 +6764,7 @@ function selectDesktopIconSize(name, size) {
 function handleWallpaperUpload(event) {
   const file = event.target.files[0];
   if (!readImageFile(file, (data) => {
-    localStorage.setItem("nautilusOS_wallpaper", data);
+    localStorage.setItem("NitroOS_wallpaper", data);
     applyUserBackgrounds();
     initializeAppearanceSettings();
     showToast("Desktop wallpaper updated!", "fa-check-circle");
@@ -6775,11 +6775,11 @@ function handleWallpaperUpload(event) {
 }
 
 function clearWallpaper() {
-  if (!localStorage.getItem("nautilusOS_wallpaper")) {
+  if (!localStorage.getItem("NitroOS_wallpaper")) {
     showToast("No desktop wallpaper is set.", "fa-info-circle");
     return;
   }
-  localStorage.removeItem("nautilusOS_wallpaper");
+  localStorage.removeItem("NitroOS_wallpaper");
   applyUserBackgrounds();
   initializeAppearanceSettings();
   const input = document.getElementById("wallpaperInput");
@@ -6788,10 +6788,10 @@ function clearWallpaper() {
 }
 
 function toggleLoginWallpaperLink(element) {
-  const sameSetting = localStorage.getItem("nautilusOS_useSameBackground");
+  const sameSetting = localStorage.getItem("NitroOS_useSameBackground");
   const useSame = sameSetting === null || sameSetting === "true";
   const newValue = !useSame;
-  localStorage.setItem("nautilusOS_useSameBackground", newValue ? "true" : "false");
+  localStorage.setItem("NitroOS_useSameBackground", newValue ? "true" : "false");
   if (element) {
     if (newValue) {
       element.classList.add("active");
@@ -6810,7 +6810,7 @@ function toggleLoginWallpaperLink(element) {
 function handleLoginBackgroundUpload(event) {
   const file = event.target.files[0];
   if (!readImageFile(file, (data) => {
-    localStorage.setItem("nautilusOS_loginBackground", data);
+    localStorage.setItem("NitroOS_loginBackground", data);
     applyUserBackgrounds();
     initializeAppearanceSettings();
     showToast("Login wallpaper updated!", "fa-check-circle");
@@ -6821,11 +6821,11 @@ function handleLoginBackgroundUpload(event) {
 }
 
 function clearLoginWallpaper() {
-  if (!localStorage.getItem("nautilusOS_loginBackground")) {
+  if (!localStorage.getItem("NitroOS_loginBackground")) {
     showToast("No login wallpaper is set.", "fa-info-circle");
     return;
   }
-  localStorage.removeItem("nautilusOS_loginBackground");
+  localStorage.removeItem("NitroOS_loginBackground");
   applyUserBackgrounds();
   initializeAppearanceSettings();
   const input = document.getElementById("loginWallpaperInput");
@@ -6836,7 +6836,7 @@ function clearLoginWallpaper() {
 function handleProfilePictureUpload(event) {
   const file = event.target.files[0];
   if (!readImageFile(file, (data) => {
-    localStorage.setItem("nautilusOS_profilePicture", data);
+    localStorage.setItem("NitroOS_profilePicture", data);
     applyProfilePicture();
     initializeAppearanceSettings();
     showToast("Profile picture updated!", "fa-check-circle");
@@ -6847,11 +6847,11 @@ function handleProfilePictureUpload(event) {
 }
 
 function clearProfilePicture() {
-  if (!localStorage.getItem("nautilusOS_profilePicture")) {
+  if (!localStorage.getItem("NitroOS_profilePicture")) {
     showToast("No profile picture is set.", "fa-info-circle");
     return;
   }
-  localStorage.removeItem("nautilusOS_profilePicture");
+  localStorage.removeItem("NitroOS_profilePicture");
   applyProfilePicture();
   initializeAppearanceSettings();
   const input = document.getElementById("profilePictureInput");
@@ -6860,7 +6860,7 @@ function clearProfilePicture() {
 }
 
 function applyProfilePicture() {
-  const data = localStorage.getItem("nautilusOS_profilePicture");
+  const data = localStorage.getItem("NitroOS_profilePicture");
   const avatars = document.querySelectorAll(".login-avatar, .start-avatar");
   avatars.forEach((avatar) => {
     if (data) {
@@ -6878,7 +6878,7 @@ function updateLoginGreeting() {
   const hour = now.getHours();
   const greetingEl = document.getElementById("loginGreeting");
   let greeting = "Welcome Back";
-  const username = localStorage.getItem("nautilusOS_username") || "User";
+  const username = localStorage.getItem("NitroOS_username") || "User";
 
   if (hour >= 5 && hour < 12) {
     greeting = `Good Morning, ${username}`;
@@ -7233,12 +7233,12 @@ const APP_NAMES = {
   calculator: "Calculator",
   cloaking: "Cloaking",
   achievements: "Achievements",
-  browser: "Nautilus Browser",
+  browser: "Nitro OS Browser",
   "ai-snake": "AI Snake Learning",
-  "nautilus-ai": "Nautilus AI Assistant",
+  "Nitro OS-ai": "Nitro OS AI Assistant",
   python: "Python Interpreter",
   "web-app-creator": "Web App Creator",
-  about: "About NautilusOS"
+  about: "About NitroOS"
 };
 
 function initTaskbarTooltips() {
@@ -7292,14 +7292,14 @@ function initTaskbarTooltips() {
 async function downloadOneFile() {
   try {
     showToast("Preparing download...", "fa-download");
-    const response = await fetch('https://raw.githubusercontent.com/nautilus-os/NautilusOS/refs/heads/main/NautilusOS-OneFile/index.html');
+    const response = await fetch('https://raw.githubusercontent.com/Nitro OS-os/NitroOS/refs/heads/main/NitroOS-OneFile/index.html');
     if (!response.ok) throw new Error("Network response was not ok");
 
     const blob = await response.blob();
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'NautilusOS-OneFile.html';
+    a.download = 'NitroOS-OneFile.html';
     document.body.appendChild(a);
     a.click();
     window.URL.revokeObjectURL(url);
@@ -7308,7 +7308,7 @@ async function downloadOneFile() {
   } catch (error) {
     console.error("Download failed:", error);
     showToast("Download failed! Opening link instead.", "fa-exclamation-triangle");
-    window.open('https://raw.githubusercontent.com/nautilus-os/NautilusOS/refs/heads/main/NautilusOS-OneFile/index.html', '_blank');
+    window.open('https://raw.githubusercontent.com/Nitro OS-os/NitroOS/refs/heads/main/NitroOS-OneFile/index.html', '_blank');
   }
 }
 
@@ -7731,7 +7731,7 @@ function switchAppStoreSection(section, element) {
       {
         name: "Dark Theme",
         author: "dinguschan",
-        desc: "The default NautilusOS theme. Sleek dark interface with teal accents, perfect for extended use and reducing eye strain.",
+        desc: "The default NitroOS theme. Sleek dark interface with teal accents, perfect for extended use and reducing eye strain.",
         customPreviewHtml: `<div class="illustration-dark-theme"><div class="illustration-dark-window"><div class="illustration-dark-header"></div><div class="illustration-dark-content"><div class="illustration-dark-line" style="width: 80%;"></div><div class="illustration-dark-line" style="width: 60%;"></div><div class="illustration-dark-line" style="width: 90%;"></div></div></div></div>`,
         isInstalled: true,
         installButtonText: "Installed (Default)",
@@ -7750,7 +7750,7 @@ function switchAppStoreSection(section, element) {
     mainContent.innerHTML = `
         <div class="appstore-header">
             <h2>Themes</h2>
-            <p>Customize your NautilusOS experience</p>
+            <p>Customize your NitroOS experience</p>
         </div>
         <div class="appstore-grid">
             ${items.map(item => renderAppItem(item)).join('')}
@@ -7812,7 +7812,7 @@ function switchAppStoreSection(section, element) {
       {
         name: "Visual Studio Code",
         author: "Microsoft",
-        desc: "The developer's choice for text editing, now on NautilusOS.",
+        desc: "The developer's choice for text editing, now on NitroOS.",
         customPreviewHtml: `<div class="illustration-vscode"> <div class="illustration-vscode-header"></div> <div class="illustration-vscode-content"> <div class="illustration-vscode-line"></div> <div class="illustration-vscode-line" style="width: 80%;"></div> <div class="illustration-vscode-line" style="width: 60%;"></div> </div> </div>`,
         isInstalled: installedApps.includes("vsc"),
         installAction: "installApp('vsc')",
@@ -7822,7 +7822,7 @@ function switchAppStoreSection(section, element) {
       {
         name: "V86 Emulator",
         author: "lanefiedler-731",
-        desc: "Run x86 operating systems and software within NautilusOS. Experience virtualized computing with full system emulation.",
+        desc: "Run x86 operating systems and software within NitroOS. Experience virtualized computing with full system emulation.",
         customPreviewHtml: `<div class="illustration-v86"> <div class="illustration-v86-line"></div> <div class="illustration-v86-line" style="width: 60%;"></div> <div class="illustration-v86-cursor"></div> </div>`,
         isInstalled: installedApps.includes("v86-emulator"),
         installAction: "installApp('v86-emulator')",
@@ -7830,19 +7830,19 @@ function switchAppStoreSection(section, element) {
         type: "app"
       },
       {
-        name: "Nautilus AI Assistant",
+        name: "Nitro OS AI Assistant",
         author: "lanefiedler-731",
-        desc: "Your personal AI assistant powered by WebLLM. Get instant help with NautilusOS features, apps, settings, and more. Runs entirely in your browser with no server required!",
-        customPreviewHtml: `<div class="illustration-nautilus-ai"> <div class="illustration-nautilus-ai-header"> <div class="illustration-nautilus-ai-icon"><i class="fas fa-robot"></i></div> <div class="illustration-nautilus-ai-title">Nautilus AI</div> </div> <div class="illustration-nautilus-ai-content"> <div class="illustration-nautilus-ai-msg-ai"> <div class="illustration-nautilus-ai-line" style="width: 90%;"></div> <div class="illustration-nautilus-ai-line" style="width: 60%;"></div> </div> <div class="illustration-nautilus-ai-msg-user"> <div class="illustration-nautilus-ai-line" style="width: 80%;"></div> </div> </div> </div>`,
+        desc: "Your personal AI assistant powered by WebLLM. Get instant help with NitroOS features, apps, settings, and more. Runs entirely in your browser with no server required!",
+        customPreviewHtml: `<div class="illustration-Nitro OS-ai"> <div class="illustration-Nitro OS-ai-header"> <div class="illustration-Nitro OS-ai-icon"><i class="fas fa-robot"></i></div> <div class="illustration-Nitro OS-ai-title">Nitro OS AI</div> </div> <div class="illustration-Nitro OS-ai-content"> <div class="illustration-Nitro OS-ai-msg-ai"> <div class="illustration-Nitro OS-ai-line" style="width: 90%;"></div> <div class="illustration-Nitro OS-ai-line" style="width: 60%;"></div> </div> <div class="illustration-Nitro OS-ai-msg-user"> <div class="illustration-Nitro OS-ai-line" style="width: 80%;"></div> </div> </div> </div>`,
         isInstalled: true,
         installButtonText: "Open",
-        installAction: "openApp('nautilus-ai')",
+        installAction: "openApp('Nitro OS-ai')",
         uninstallAction: "",
         type: "app"
       },
       {
         name: "Text Editor",
-        author: "dinguschan and Nautilus Labs",
+        author: "dinguschan and Nitro OS Labs",
         desc: "A simple text editor for creating and editing text files.",
         isInstalled: installedApps.includes("editor"),
         installAction: "installApp('editor')",
@@ -7851,7 +7851,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Files",
-        author: "dinguschan and Nautilus Labs",
+        author: "dinguschan and Nitro OS Labs",
         desc: "File manager for browsing and managing your files.",
         isInstalled: installedApps.includes("files"),
         installAction: "installApp('files')",
@@ -7859,9 +7859,9 @@ function switchAppStoreSection(section, element) {
         type: "app"
       },
       {
-        name: "About NautilusOS",
-        author: "dinguschan and Nautilus Labs",
-        desc: "Learn more about NautilusOS and its features.",
+        name: "About NitroOS",
+        author: "dinguschan and Nitro OS Labs",
+        desc: "Learn more about NitroOS and its features.",
         isInstalled: installedApps.includes("about"),
         installAction: "installApp('about')",
         uninstallAction: "uninstallApp('about')",
@@ -7869,8 +7869,8 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Settings",
-        author: "dinguschan and Nautilus Labs",
-        desc: "Customize your NautilusOS experience.",
+        author: "dinguschan and Nitro OS Labs",
+        desc: "Customize your NitroOS experience.",
         isInstalled: installedApps.includes("settings"),
         installAction: "installApp('settings')",
         uninstallAction: "uninstallApp('settings')",
@@ -7878,7 +7878,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "App Store",
-        author: "dinguschan and Nautilus Labs",
+        author: "dinguschan and Nitro OS Labs",
         desc: "Discover and install new apps and themes.",
         isInstalled: installedApps.includes("appstore"),
         installAction: "installApp('appstore')",
@@ -7887,7 +7887,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Calculator",
-        author: "dinguschan and Nautilus Labs",
+        author: "dinguschan and Nitro OS Labs",
         desc: "A simple calculator for basic math operations.",
         isInstalled: installedApps.includes("calculator"),
         installAction: "installApp('calculator')",
@@ -7895,8 +7895,8 @@ function switchAppStoreSection(section, element) {
         type: "app"
       },
       {
-        name: "Nautilus Browser",
-        author: "dinguschan and Nautilus Labs",
+        name: "Nitro OS Browser",
+        author: "dinguschan and Nitro OS Labs",
         desc: "Browse the web with this built-in browser.",
         isInstalled: installedApps.includes("browser"),
         installAction: "installApp('browser')",
@@ -7905,7 +7905,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Music",
-        author: "dinguschan and Nautilus Labs",
+        author: "dinguschan and Nitro OS Labs",
         desc: "Play and manage your music files.",
         isInstalled: installedApps.includes("music"),
         installAction: "installApp('music')",
@@ -7914,7 +7914,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Photos",
-        author: "dinguschan and Nautilus Labs",
+        author: "dinguschan and Nitro OS Labs",
         desc: "View and manage your photos.",
         isInstalled: installedApps.includes("photos"),
         installAction: "installApp('photos')",
@@ -7923,7 +7923,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Terminal",
-        author: "dinguschan and Nautilus Labs",
+        author: "dinguschan and Nitro OS Labs",
         desc: "Command line interface for advanced users.",
         isInstalled: installedApps.includes("terminal"),
         installAction: "installApp('terminal')",
@@ -7932,7 +7932,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Python Interpreter",
-        author: "dinguschan and Nautilus Labs",
+        author: "dinguschan and Nitro OS Labs",
         desc: "Run Python code interactively.",
         isInstalled: installedApps.includes("python"),
         installAction: "installApp('python')",
@@ -7941,7 +7941,7 @@ function switchAppStoreSection(section, element) {
       },
       {
         name: "Achievements",
-        author: "dinguschan and Nautilus Labs",
+        author: "dinguschan and Nitro OS Labs",
         desc: "Track your progress and unlock achievements.",
         isInstalled: installedApps.includes("achievements"),
         installAction: "installApp('achievements')",
@@ -8012,7 +8012,7 @@ function switchAppStoreSection(section, element) {
     mainContent.innerHTML = `
           <div class="appstore-header">
               <h2>Games</h2>
-              <p>Play and enjoy games on NautilusOS</p>
+              <p>Play and enjoy games on NitroOS</p>
           </div>
           <div class="appstore-grid">
               ${items.map(item => renderAppItem(item)).join('')}
@@ -8028,7 +8028,7 @@ function installTheme(themeName) {
 
   installedThemes.push(themeName);
   localStorage.setItem(
-    "nautilusOS_installedThemes",
+    "NitroOS_installedThemes",
     JSON.stringify(installedThemes)
   );
   showToast("Theme installed! Go to Settings to apply it.", "fa-check-circle");
@@ -8043,7 +8043,7 @@ function uninstallTheme(themeName) {
   if (index > -1) {
     installedThemes.splice(index, 1);
     localStorage.setItem(
-      "nautilusOS_installedThemes",
+      "NitroOS_installedThemes",
       JSON.stringify(installedThemes)
     );
     showToast("Theme uninstalled", "fa-trash");
@@ -8069,7 +8069,7 @@ function applyTheme(themeName) {
   if (!theme) { console.warn("Theme not found:", themeName); return; }
   console.log(themeLink)
   themeLink.href = theme.url
-  localStorage.setItem("nautilusOS_currentTheme", themeName);
+  localStorage.setItem("NitroOS_currentTheme", themeName);
   appliedThemeName = themeName;
 }
 
@@ -8660,7 +8660,7 @@ function calcInput(value) {
     calcCurrentValue = "";
 
     if (history) {
-      const opSymbol = value === "*" ? "×" : value === "/" ? "÷" : value;
+      const opSymbol = value === "*" ? "Ã—" : value === "/" ? "Ã·" : value;
       history.textContent = `${calcPreviousValue} ${opSymbol}`;
     }
 
@@ -8680,7 +8680,7 @@ function calcInput(value) {
 
   if (history && calcOperation && calcPreviousValue) {
     const opSymbol =
-      calcOperation === "*" ? "×" : calcOperation === "/" ? "÷" : calcOperation;
+      calcOperation === "*" ? "Ã—" : calcOperation === "/" ? "Ã·" : calcOperation;
     history.textContent = `${calcPreviousValue} ${opSymbol} ${calcCurrentValue}`;
   }
 }
@@ -8728,7 +8728,7 @@ function calcEquals() {
 
   if (history) {
     const opSymbol =
-      calcOperation === "*" ? "×" : calcOperation === "/" ? "÷" : calcOperation;
+      calcOperation === "*" ? "Ã—" : calcOperation === "/" ? "Ã·" : calcOperation;
     history.textContent = `${calcPreviousValue} ${opSymbol} ${calcCurrentValue} =`;
   }
 
@@ -9348,26 +9348,26 @@ function setupComplete() {
     }
   });
 
-  localStorage.setItem("nautilusOS_username", username);
+  localStorage.setItem("NitroOS_username", username);
   if (isPasswordless) {
-    localStorage.setItem("nautilusOS_password", "");
-    localStorage.setItem("nautilusOS_isPasswordless", "true");
+    localStorage.setItem("NitroOS_password", "");
+    localStorage.setItem("NitroOS_isPasswordless", "true");
   } else {
-    localStorage.setItem("nautilusOS_password", hashPassword(password));
-    localStorage.setItem("nautilusOS_isPasswordless", "false");
+    localStorage.setItem("NitroOS_password", hashPassword(password));
+    localStorage.setItem("NitroOS_isPasswordless", "false");
   }
-  localStorage.setItem("nautilusOS_setupComplete", "true");
-  localStorage.setItem("nautilusOS_bloatlessMode", isBloatless ? "true" : "false");
+  localStorage.setItem("NitroOS_setupComplete", "true");
+  localStorage.setItem("NitroOS_bloatlessMode", isBloatless ? "true" : "false");
   localStorage.setItem(
-    "nautilusOS_installedThemes",
+    "NitroOS_installedThemes",
     JSON.stringify(installedThemes)
   );
   localStorage.setItem(
-    "nautilusOS_installedApps",
+    "NitroOS_installedApps",
     JSON.stringify(installedApps)
   );
   localStorage.setItem(
-    "nautilusOS_startupApps",
+    "NitroOS_startupApps",
     JSON.stringify(startupApps)
   );
   saveSettingsToLocalStorage();
@@ -9424,7 +9424,7 @@ function setupComplete() {
     }, 100);
   }
 
-  let welcomeMessage = "Setup complete! Welcome to NautilusOS";
+  let welcomeMessage = "Setup complete! Welcome to NitroOS";
   let toastIcon = "fa-check-circle";
   if (username.toLowerCase() === "dinguschan") {
     welcomeMessage = "Welcome back, developer! Is it really you?!";
@@ -9450,7 +9450,7 @@ function setupComplete() {
 }
 async function forgotPassword() {
   const isPasswordless =
-    localStorage.getItem("nautilusOS_isPasswordless") === "true";
+    localStorage.getItem("NitroOS_isPasswordless") === "true";
   const message = isPasswordless
     ? "This will reset your passwordless account and return you to setup. All data will be preserved. Continue?"
     : "This will reset your account and return you to setup. All data will be preserved. Continue?";
@@ -9458,10 +9458,10 @@ async function forgotPassword() {
   const confirmed = await confirm(message);
   if (!confirmed) return;
 
-  localStorage.removeItem("nautilusOS_username");
-  localStorage.removeItem("nautilusOS_password");
-  localStorage.removeItem("nautilusOS_isPasswordless");
-  localStorage.removeItem("nautilusOS_setupComplete");
+  localStorage.removeItem("NitroOS_username");
+  localStorage.removeItem("NitroOS_password");
+  localStorage.removeItem("NitroOS_isPasswordless");
+  localStorage.removeItem("NitroOS_setupComplete");
 
   const usernameInput = document.getElementById("username");
   if (usernameInput) usernameInput.value = "";
@@ -9528,11 +9528,11 @@ function setupStep3Back() {
 }
 
 function saveSettingsToLocalStorage() {
-  localStorage.setItem("nautilusOS_settings", JSON.stringify(settings));
+  localStorage.setItem("NitroOS_settings", JSON.stringify(settings));
 }
 
 function loadSettingsFromLocalStorage() {
-  const saved = localStorage.getItem("nautilusOS_settings");
+  const saved = localStorage.getItem("NitroOS_settings");
   if (saved) {
     try {
       const parsed = JSON.parse(saved);
@@ -9544,13 +9544,13 @@ function loadSettingsFromLocalStorage() {
 }
 
 function loadAndApplyTheme() {
-  const saved = localStorage.getItem("nautilusOS_currentTheme");
+  const saved = localStorage.getItem("NitroOS_currentTheme");
   const themeToApply = (saved && themeDefinitions[saved]) ? saved : "dark";
   applyTheme(themeToApply);
 }
 
 function loadInstalledThemes() {
-  const saved = localStorage.getItem("nautilusOS_installedThemes");
+  const saved = localStorage.getItem("NitroOS_installedThemes");
   if (saved) {
     try {
       installedThemes = JSON.parse(saved);
@@ -9590,7 +9590,7 @@ window.addEventListener("DOMContentLoaded", () => {
   });
 
   // Restore Community Apps
-  const savedCommunityApps = JSON.parse(localStorage.getItem('nautilusOS_communityApps') || '{}');
+  const savedCommunityApps = JSON.parse(localStorage.getItem('NitroOS_communityApps') || '{}');
   Object.keys(savedCommunityApps).forEach(appId => {
     const appData = savedCommunityApps[appId];
     createDesktopIcon(appId, appData.name, appData.icon || 'fas fa-box');
@@ -9645,7 +9645,7 @@ async function signOutToLogin() {
     if (password) password.value = "";
 
     const username = document.getElementById("username");
-    const savedUsername = localStorage.getItem("nautilusOS_username");
+    const savedUsername = localStorage.getItem("NitroOS_username");
     if (username && savedUsername) {
       username.value = savedUsername;
     }
@@ -9660,7 +9660,7 @@ async function signOutToLogin() {
       login.style.opacity = "1";
 
       const isPasswordless =
-        localStorage.getItem("nautilusOS_isPasswordless") === "true";
+        localStorage.getItem("NitroOS_isPasswordless") === "true";
       if (isPasswordless) {
         const usernameInput = document.getElementById("username");
         if (usernameInput) {
@@ -9676,7 +9676,7 @@ async function signOutToLogin() {
 }
 async function resetAllData() {
   const confirmed = await confirm(
-    '<i class="fa-solid fa-triangle-exclamation"></i> WARNING: This will permanently delete ALL your data including:</br></br>• Your account (username & password)</br>• All settings and preferences</br>• All files and folders</br>• Installed themes and apps</br>• Boot preferences</br></br>This action CANNOT be undone! Are you absolutely sure you want to continue?'
+    '<i class="fa-solid fa-triangle-exclamation"></i> WARNING: This will permanently delete ALL your data including:</br></br>â€¢ Your account (username & password)</br>â€¢ All settings and preferences</br>â€¢ All files and folders</br>â€¢ Installed themes and apps</br>â€¢ Boot preferences</br></br>This action CANNOT be undone! Are you absolutely sure you want to continue?'
   );
   if (!confirmed) return;
 
@@ -9686,12 +9686,12 @@ async function resetAllData() {
     return;
   }
 
-  const achievements = localStorage.getItem("nautilusOS_achievements");
+  const achievements = localStorage.getItem("NitroOS_achievements");
 
   localStorage.clear();
 
   if (achievements) {
-    localStorage.setItem("nautilusOS_achievements", achievements);
+    localStorage.setItem("NitroOS_achievements", achievements);
   }
 
   showToast("All data has been erased. Reloading...", "fa-trash-alt");
@@ -9716,7 +9716,7 @@ async function changeuser() {
   };
 
   showToast("Username changed successfully. Reloading...", "fa-check-circle");
-  localStorage.setItem("nautilusOS_username", newUsername);
+  localStorage.setItem("NitroOS_username", newUsername);
 
   setTimeout(() => {
     location.reload();
@@ -9822,7 +9822,7 @@ let installedGames = [];
 let bloatlessMode = false;
 
 function hashPassword(password) {
-  const salt = "NautilusOS_Salt_2024"; // Simple salt for demo
+  const salt = "NitroOS_Salt_2024"; // Simple salt for demo
   let hash = 0;
   const combined = password + salt;
   for (let i = 0; i < combined.length; i++) {
@@ -9834,7 +9834,7 @@ function hashPassword(password) {
 }
 
 function loadInstalledApps() {
-  const saved = localStorage.getItem("nautilusOS_installedApps");
+  const saved = localStorage.getItem("NitroOS_installedApps");
   if (saved) {
     try {
       installedApps = JSON.parse(saved);
@@ -9843,7 +9843,7 @@ function loadInstalledApps() {
     }
   }
 
-  const savedStartup = localStorage.getItem("nautilusOS_startupApps");
+  const savedStartup = localStorage.getItem("NitroOS_startupApps");
   if (savedStartup) {
     try {
       startupApps = JSON.parse(savedStartup);
@@ -9853,7 +9853,7 @@ function loadInstalledApps() {
   }
 
   // Load bloatless mode setting
-  bloatlessMode = localStorage.getItem("nautilusOS_bloatlessMode") === "true";
+  bloatlessMode = localStorage.getItem("NitroOS_bloatlessMode") === "true";
 }
 
 function installApp(appName) {
@@ -9864,7 +9864,7 @@ function installApp(appName) {
 
   installedApps.push(appName);
   localStorage.setItem(
-    "nautilusOS_installedApps",
+    "NitroOS_installedApps",
     JSON.stringify(installedApps)
   );
 
@@ -9894,7 +9894,7 @@ function uninstallApp(appName) {
   if (index > -1) {
     installedApps.splice(index, 1);
     localStorage.setItem(
-      "nautilusOS_installedApps",
+      "NitroOS_installedApps",
       JSON.stringify(installedApps)
     );
 
@@ -9931,7 +9931,7 @@ function installGame(gameName) {
 
   installedGames.push(gameName);
   localStorage.setItem(
-    "nautilusOS_installedGames",
+    "NitroOS_installedGames",
     JSON.stringify(installedGames)
   );
 
@@ -9950,7 +9950,7 @@ function uninstallGame(gameName) {
   if (index > -1) {
     installedGames.splice(index, 1);
     localStorage.setItem(
-      "nautilusOS_installedGames",
+      "NitroOS_installedGames",
       JSON.stringify(installedGames)
     );
 
@@ -9967,7 +9967,7 @@ function uninstallGame(gameName) {
 }
 
 function loadInstalledGames() {
-  const saved = localStorage.getItem("nautilusOS_installedGames");
+  const saved = localStorage.getItem("NitroOS_installedGames");
   if (saved) {
     try {
       installedGames = JSON.parse(saved);
@@ -10925,8 +10925,8 @@ function addDesktopIcon(appName) {
     iconConfig = { icon: "fa-microchip", label: "V86 Emulator" };
   } else if (appName === "ai-snake") {
     iconConfig = { icon: "fa-brain", label: "AI Snake Learning" };
-  } else if (appName === "nautilus-ai") {
-    iconConfig = { icon: "fa-robot", label: "Nautilus AI Assistant" };
+  } else if (appName === "Nitro OS-ai") {
+    iconConfig = { icon: "fa-robot", label: "Nitro OS AI Assistant" };
   } else {
     // Try to get from appMetadata
     const metadata = appMetadata[appName];
@@ -10962,7 +10962,7 @@ function openStartupApps() {
   const preinstalledApps = [
     { id: "files", name: "Files", icon: "fa-folder" },
     { id: "terminal", name: "Terminal", icon: "fa-terminal" },
-    { id: "browser", name: "Nautilus Browser", icon: "fa-globe" },
+    { id: "browser", name: "Nitro OS Browser", icon: "fa-globe" },
     { id: "settings", name: "Settings", icon: "fa-cog" },
     { id: "editor", name: "Text Editor", icon: "fa-edit" },
     { id: "music", name: "Music", icon: "fa-music" },
@@ -11029,7 +11029,7 @@ function openStartupApps() {
     .join("");
 
   const whatsNewEnabled =
-    localStorage.getItem("nautilusOS_showWhatsNew") !== "false";
+    localStorage.getItem("NitroOS_showWhatsNew") !== "false";
   const whatsNewHtml = `
               <div class="startup-item disabled">
                   <div class="startup-item-icon">
@@ -11076,7 +11076,7 @@ function toggleStartupApp(appId) {
     startupApps.push(appId);
   }
 
-  localStorage.setItem("nautilusOS_startupApps", JSON.stringify(startupApps));
+  localStorage.setItem("NitroOS_startupApps", JSON.stringify(startupApps));
 
   if (windows["startup-apps"]) {
     const content = windows["startup-apps"].querySelector(".window-content");
@@ -11084,7 +11084,7 @@ function toggleStartupApp(appId) {
       const preinstalledApps = [
         { id: "files", name: "Files", icon: "fa-folder" },
         { id: "terminal", name: "Terminal", icon: "fa-terminal" },
-        { id: "browser", name: "Nautilus Browser", icon: "fa-globe" },
+        { id: "browser", name: "Nitro OS Browser", icon: "fa-globe" },
         { id: "settings", name: "Settings", icon: "fa-cog" },
         { id: "editor", name: "Text Editor", icon: "fa-edit" },
         { id: "music", name: "Music", icon: "fa-music" },
@@ -11129,7 +11129,7 @@ function toggleStartupApp(appId) {
         .join("");
 
       const whatsNewEnabled =
-        localStorage.getItem("nautilusOS_showWhatsNew") !== "false";
+        localStorage.getItem("NitroOS_showWhatsNew") !== "false";
       const whatsNewHtml = `
                       <div class="startup-item disabled">
                           <div class="startup-item-icon">
@@ -11177,7 +11177,7 @@ function openTaskManager() {
                       </div>
                       <div class="taskmanager-process-info">
                           <div class="taskmanager-process-name">${title}</div>
-                          <div class="taskmanager-process-details">Window • Running</div>
+                          <div class="taskmanager-process-details">Window â€¢ Running</div>
                       </div>
                       <button class="taskmanager-process-action" onclick="closeWindowByAppName('${appName}'); refreshTaskManager();">
                           Close
@@ -11254,7 +11254,7 @@ function refreshTaskManager() {
                 </div>
                 <div class="taskmanager-process-info">
                     <div class="taskmanager-process-name">${title}</div>
-                    <div class="taskmanager-process-details">Window • Running</div>
+                    <div class="taskmanager-process-details">Window â€¢ Running</div>
                 </div>
                 <button class="taskmanager-process-action" onclick="closeWindowByAppName('${appName}'); refreshTaskManager();">
                     Close
@@ -11447,7 +11447,7 @@ function updateStartMenu() {
   }
 
   // Restore Community Apps in Start Menu
-  const savedCommunityApps = JSON.parse(localStorage.getItem('nautilusOS_communityApps') || '{}');
+  const savedCommunityApps = JSON.parse(localStorage.getItem('NitroOS_communityApps') || '{}');
   Object.keys(savedCommunityApps).forEach(appId => {
     const appData = savedCommunityApps[appId];
     const appItem = document.createElement("div");
@@ -11508,22 +11508,22 @@ function updateStartMenu() {
 async function exportProfile() {
   const profile = {
     version: "1.0",
-    username: localStorage.getItem("nautilusOS_username"),
-    password: localStorage.getItem("nautilusOS_password"),
-    isPasswordless: localStorage.getItem("nautilusOS_isPasswordless") === "true",
-    bloatlessMode: localStorage.getItem("nautilusOS_bloatlessMode") === "true",
+    username: localStorage.getItem("NitroOS_username"),
+    password: localStorage.getItem("NitroOS_password"),
+    isPasswordless: localStorage.getItem("NitroOS_isPasswordless") === "true",
+    bloatlessMode: localStorage.getItem("NitroOS_bloatlessMode") === "true",
     settings: settings,
     installedThemes: installedThemes,
     installedApps: installedApps,
     startupApps: startupApps,
     fileSystem: fileSystem,
-    showWhatsNew: localStorage.getItem("nautilusOS_showWhatsNew"),
+    showWhatsNew: localStorage.getItem("NitroOS_showWhatsNew"),
     exportDate: new Date().toISOString(),
   };
-  const wallpaper = localStorage.getItem("nautilusOS_wallpaper");
-  const loginWallpaper = localStorage.getItem("nautilusOS_loginBackground");
-  const useSame = localStorage.getItem("nautilusOS_useSameBackground");
-  const profilePicture = localStorage.getItem("nautilusOS_profilePicture");
+  const wallpaper = localStorage.getItem("NitroOS_wallpaper");
+  const loginWallpaper = localStorage.getItem("NitroOS_loginBackground");
+  const useSame = localStorage.getItem("NitroOS_useSameBackground");
+  const profilePicture = localStorage.getItem("NitroOS_profilePicture");
   profile.wallpaper = wallpaper || null;
   profile.loginWallpaper = loginWallpaper || null;
   profile.useSameBackground = useSame === null ? "true" : useSame;
@@ -11535,7 +11535,7 @@ async function exportProfile() {
 
   const username = currentUsername || "user";
   const date = new Date().toISOString().split("T")[0];
-  const filename = `NautilusOS_${username}_${date}.nautilusprofile`;
+  const filename = `NitroOS_${username}_${date}.Nitroprofile`;
 
   const a = document.createElement("a");
   a.href = url;
@@ -11561,7 +11561,7 @@ function openAccountManager() {
             ${acc.role === "superuser" ? '<span style="background: var(--accent); color: var(--bg-primary); padding: 0.15rem 0.5rem; border-radius: 5px; font-size: 0.75rem; margin-left: 0.5rem;">SUPER USER</span>' : ''}
           </div>
           <div style="color: var(--text-secondary); font-size: 0.85rem;">
-            ${acc.isPasswordless ? 'Passwordless Account' : 'Password Protected'} • Created ${new Date(acc.createdAt).toLocaleDateString()}
+            ${acc.isPasswordless ? 'Passwordless Account' : 'Password Protected'} â€¢ Created ${new Date(acc.createdAt).toLocaleDateString()}
           </div>
         </div>
         <div style="display: flex; gap: 0.5rem;">
@@ -11738,9 +11738,9 @@ async function importProfile(event) {
   const file = event.target.files[0];
   if (!file) return;
 
-  if (!file.name.endsWith(".nautilusprofile")) {
+  if (!file.name.endsWith(".Nitroprofile")) {
     showToast(
-      "Invalid file format. Please select a .nautilusprofile file.",
+      "Invalid file format. Please select a .Nitroprofile file.",
       "fa-exclamation-circle"
     );
     return;
@@ -11759,12 +11759,12 @@ async function importProfile(event) {
         `Import profile for user "${profile.username}"?<br><br>` +
         `This will replace your current settings and data.<br><br>` +
         `<strong>Profile Details:</strong><br>` +
-        `• Username: ${profile.username}<br>` +
-        `• Exported: ${new Date(
+        `â€¢ Username: ${profile.username}<br>` +
+        `â€¢ Exported: ${new Date(
           profile.exportDate
         ).toLocaleDateString()}<br>` +
-        `• Installed Apps: ${(profile.installedApps || []).length}<br>` +
-        `• Installed Themes: ${(profile.installedThemes || []).length}`
+        `â€¢ Installed Apps: ${(profile.installedApps || []).length}<br>` +
+        `â€¢ Installed Themes: ${(profile.installedThemes || []).length}`
       );
 
       if (!confirmed) {
@@ -11772,19 +11772,19 @@ async function importProfile(event) {
         return;
       }
 
-      localStorage.setItem("nautilusOS_username", profile.username);
-      localStorage.setItem("nautilusOS_password", profile.password || "");
+      localStorage.setItem("NitroOS_username", profile.username);
+      localStorage.setItem("NitroOS_password", profile.password || "");
 
       const isPasswordless = profile.isPasswordless !== undefined
         ? String(profile.isPasswordless)
         : (profile.password === "" ? "true" : "false");
-      localStorage.setItem("nautilusOS_isPasswordless", isPasswordless);
+      localStorage.setItem("NitroOS_isPasswordless", isPasswordless);
 
       // Restore bloatless mode setting
       bloatlessMode = profile.bloatlessMode || false;
-      localStorage.setItem("nautilusOS_bloatlessMode", bloatlessMode ? "true" : "false");
+      localStorage.setItem("NitroOS_bloatlessMode", bloatlessMode ? "true" : "false");
 
-      localStorage.setItem("nautilusOS_setupComplete", "true");
+      localStorage.setItem("NitroOS_setupComplete", "true");
 
       settings = profile.settings || settings;
       installedThemes = profile.installedThemes || [];
@@ -11792,54 +11792,54 @@ async function importProfile(event) {
       startupApps = profile.startupApps || [];
 
       localStorage.setItem(
-        "nautilusOS_settings",
+        "NitroOS_settings",
         JSON.stringify(settings)
       );
       localStorage.setItem(
-        "nautilusOS_installedThemes",
+        "NitroOS_installedThemes",
         JSON.stringify(installedThemes)
       );
       localStorage.setItem(
-        "nautilusOS_installedApps",
+        "NitroOS_installedApps",
         JSON.stringify(installedApps)
       );
       localStorage.setItem(
-        "nautilusOS_startupApps",
+        "NitroOS_startupApps",
         JSON.stringify(startupApps)
       );
 
       if (profile.useSameBackground !== null && profile.useSameBackground !== undefined) {
         localStorage.setItem(
-          "nautilusOS_useSameBackground",
+          "NitroOS_useSameBackground",
           String(profile.useSameBackground)
         );
       } else {
-        localStorage.removeItem("nautilusOS_useSameBackground");
+        localStorage.removeItem("NitroOS_useSameBackground");
       }
 
       if (profile.wallpaper) {
-        localStorage.setItem("nautilusOS_wallpaper", profile.wallpaper);
+        localStorage.setItem("NitroOS_wallpaper", profile.wallpaper);
       } else {
-        localStorage.removeItem("nautilusOS_wallpaper");
+        localStorage.removeItem("NitroOS_wallpaper");
       }
 
       if (profile.loginWallpaper) {
         localStorage.setItem(
-          "nautilusOS_loginBackground",
+          "NitroOS_loginBackground",
           profile.loginWallpaper
         );
       } else {
-        localStorage.removeItem("nautilusOS_loginBackground");
+        localStorage.removeItem("NitroOS_loginBackground");
       }
 
       if (profile.profilePicture) {
-        localStorage.setItem("nautilusOS_profilePicture", profile.profilePicture);
+        localStorage.setItem("NitroOS_profilePicture", profile.profilePicture);
       } else {
-        localStorage.removeItem("nautilusOS_profilePicture");
+        localStorage.removeItem("NitroOS_profilePicture");
       }
 
       if (profile.showWhatsNew !== null && profile.showWhatsNew !== undefined) {
-        localStorage.setItem("nautilusOS_showWhatsNew", profile.showWhatsNew);
+        localStorage.setItem("NitroOS_showWhatsNew", profile.showWhatsNew);
       }
 
       if (profile.fileSystem) {
@@ -11922,7 +11922,7 @@ let achievementsData = {
     "first-login": {
       id: "first-login",
       name: "Welcome Aboard!",
-      description: "Successfully log in to NautilusOS for the first time",
+      description: "Successfully log in to NitroOS for the first time",
       icon: "fa-fish",
       unlocked: false,
       unlockedDate: null,
@@ -11930,7 +11930,7 @@ let achievementsData = {
     "uptime-1h": {
       id: "uptime-1h",
       name: "Time Traveler",
-      description: "Keep NautilusOS running for 1 hour of total uptime",
+      description: "Keep NitroOS running for 1 hour of total uptime",
       icon: "fa-clock",
       unlocked: false,
       unlockedDate: null,
@@ -11988,7 +11988,7 @@ let achievementsData = {
     "power-user": {
       id: "power-user",
       name: "Power User",
-      description: "Access the NautilusOS BIOS setup utility",
+      description: "Access the NitroOS BIOS setup utility",
       icon: "fa-microchip",
       unlocked: false,
       unlockedDate: null,
@@ -12063,7 +12063,7 @@ let achievementsData = {
       id: "night-owl",
       name: "Night Owl",
       lockedName: "???",
-      description: "You used NautilusOS at an ungodly hour (12-3 AM)",
+      description: "You used NitroOS at an ungodly hour (12-3 AM)",
       icon: "fa-moon",
       unlocked: false,
       unlockedDate: null,
@@ -12093,7 +12093,7 @@ let achievementsData = {
 };
 
 function loadAchievements() {
-  const saved = localStorage.getItem("nautilusOS_achievements");
+  const saved = localStorage.getItem("NitroOS_achievements");
   if (saved) {
     try {
       const parsed = JSON.parse(saved);
@@ -12122,7 +12122,7 @@ function saveAchievements() {
     settingsChanged: Array.from(achievementsData.settingsChanged),
     totalUptime: achievementsData.totalUptime,
   };
-  localStorage.setItem("nautilusOS_achievements", JSON.stringify(toSave));
+  localStorage.setItem("NitroOS_achievements", JSON.stringify(toSave));
 }
 
 function unlockAchievement(achievementId) {
@@ -12185,7 +12185,7 @@ function refreshAchievementsWindow() {
                 <div class="achievement-icon">
                     <i class="fas ${achievement.icon}"></i>
                     ${achievement.unlocked
-          ? '<div class="achievement-badge">✓</div>'
+          ? '<div class="achievement-badge">âœ“</div>'
           : ""
         }
                 </div>
@@ -12369,7 +12369,7 @@ function openAchievements() {
                 <div class="achievement-icon">
                     <i class="fas ${achievement.icon}"></i>
                     ${achievement.unlocked
-          ? '<div class="achievement-badge">✓</div>'
+          ? '<div class="achievement-badge">âœ“</div>'
           : ""
         }
                 </div>
@@ -12510,7 +12510,7 @@ function checkNightOwl() {
 const originalFavicon = document.querySelector('link[rel="icon"]')?.href || "";
 
 function loadCloakingConfig() {
-  const saved = localStorage.getItem("nautilusOS_cloaking");
+  const saved = localStorage.getItem("NitroOS_cloaking");
   if (saved) {
     try {
       const parsed = JSON.parse(saved);
@@ -12532,7 +12532,7 @@ function loadCloakingConfig() {
 }
 
 function saveCloakingConfig() {
-  localStorage.setItem("nautilusOS_cloaking", JSON.stringify(cloakingConfig));
+  localStorage.setItem("NitroOS_cloaking", JSON.stringify(cloakingConfig));
 }
 
 function applyCloaking() {
@@ -12546,12 +12546,12 @@ function applyCloaking() {
 
   if (title) {
     document.title = title;
-    localStorage.setItem("nautilusOS_cloakTitle", title);
+    localStorage.setItem("NitroOS_cloakTitle", title);
   }
 
   if (faviconUrl) {
     setFavicon(faviconUrl);
-    localStorage.setItem("nautilusOS_cloakFavicon", faviconUrl);
+    localStorage.setItem("NitroOS_cloakFavicon", faviconUrl);
   }
 
   showToast("Cloaking applied!", "fa-check-circle");
@@ -12649,7 +12649,7 @@ function resetClickoffCloak() {
 }
 
 function updateClickoffPreview() {
-  const title = document.getElementById("clickoffTitle").value.trim() || "NautilusOS";
+  const title = document.getElementById("clickoffTitle").value.trim() || "NitroOS";
   const faviconUrl = document.getElementById("clickoffFavicon").value.trim();
   const previewTitle = document.getElementById("clickoffPreviewTitle");
   const previewFavicon = document.getElementById("clickoffPreviewFavicon");
@@ -12659,7 +12659,7 @@ function updateClickoffPreview() {
     if (faviconUrl) {
       previewFavicon.src = faviconUrl;
     } else {
-      previewFavicon.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='75' font-size='85' fill='white'%3E🌐︎%3C/text%3E%3C/svg%3E";
+      previewFavicon.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='75' font-size='85' fill='white'%3EðŸŒï¸Ž%3C/text%3E%3C/svg%3E";
     }
   }
 }
@@ -12983,7 +12983,7 @@ function toggleAntiScreenMonitoring() {
   if (cloakingConfig.antiScreenMonitoring) {
     if (toggle) toggle.classList.add("active");
     if (indicator) indicator.classList.add("active");
-    if (statusDesc) statusDesc.textContent = "Enabled - NautilusOS will black out when you switch tabs";
+    if (statusDesc) statusDesc.textContent = "Enabled - NitroOS will black out when you switch tabs";
     if (antiMonitorSettings) {
       antiMonitorSettings.style.opacity = "1";
       antiMonitorSettings.style.pointerEvents = "auto";
@@ -13032,7 +13032,7 @@ function toggleAntiMonitorDelay() {
   if (cloakingConfig.useAntiMonitorDelay) {
     if (toggle) toggle.classList.add("active");
     if (indicator) indicator.classList.add("active");
-    if (statusDesc) statusDesc.textContent = "Enabled - After switching back to Nautilus your screen will stay black briefly for the configured delay";
+    if (statusDesc) statusDesc.textContent = "Enabled - After switching back to Nitro OS your screen will stay black briefly for the configured delay";
     if (icon) {
       icon.className = "fas fa-check-circle";
     }
@@ -13116,7 +13116,7 @@ function setupScreenMonitoringListener() {
       return;
     }
 
-    // If an overlay already exists, a previous trigger is still active — keep it
+    // If an overlay already exists, a previous trigger is still active â€” keep it
     const existingOverlay = document.getElementById("screenMonitoringBlackout");
     if (existingOverlay) {
       // Do not recreate or remove it here; let the original timeout handle cleanup
@@ -13244,7 +13244,7 @@ function updateLoginScreen() {
   } else {
     // Old single-user system
     const isPasswordless =
-      localStorage.getItem("nautilusOS_isPasswordless") === "true";
+      localStorage.getItem("NitroOS_isPasswordless") === "true";
     const passwordWrapper = document.getElementById("passwordWrapper");
     const loginSubtitle = document.getElementById("loginSubtitle");
     const loginContainer = document.querySelector(".login-container");
@@ -13330,7 +13330,7 @@ function selectLoginAccount(username) {
   if (loginSubtitle) {
     loginSubtitle.innerHTML = account.isPasswordless ?
       `<a href="#" onclick="event.preventDefault(); updateLoginScreen();" style="color: var(--accent); text-decoration: underline; cursor: pointer;"><i class="fa-solid fa-arrow-left"></i> Back to account list</a>` :
-      `Enter password for ${username} <a href="#" onclick="event.preventDefault(); updateLoginScreen();" style="color: var(--accent); text-decoration: underline; cursor: pointer; margin-left: 0.5rem;">← Back</a>`;
+      `Enter password for ${username} <a href="#" onclick="event.preventDefault(); updateLoginScreen();" style="color: var(--accent); text-decoration: underline; cursor: pointer; margin-left: 0.5rem;">â† Back</a>`;
   }
 
   // Focus password input if needed
@@ -13361,12 +13361,12 @@ function expandHelpTopic(topicId) {
 
   const topics = {
     welcome: {
-      title: "Welcome to NautilusOS",
+      title: "Welcome to NitroOS",
       icon: "fa-info-circle",
       content: `
-                <h2><i class="fas fa-info-circle"></i> Welcome to NautilusOS</h2>
-                <p>NautilusOS is a fully-featured web-based operating system with a complete desktop environment, virtual file system, and productivity applications.</p>
-                <p>This help system will guide you through all the features and capabilities of NautilusOS. Select any topic from the main menu to learn more.</p>
+                <h2><i class="fas fa-info-circle"></i> Welcome to NitroOS</h2>
+                <p>NitroOS is a fully-featured web-based operating system with a complete desktop environment, virtual file system, and productivity applications.</p>
+                <p>This help system will guide you through all the features and capabilities of NitroOS. Select any topic from the main menu to learn more.</p>
             `,
     },
     cloaking: {
@@ -13389,12 +13389,12 @@ function expandHelpTopic(topicId) {
       icon: "fa-power-off",
       content: `
                 <h2><i class="fas fa-power-off"></i> Boot Options</h2>
-                <p>NautilusOS offers two boot modes:</p>
+                <p>NitroOS offers two boot modes:</p>
                 <ul>
-                    <li><strong>Nautilus OS (Graphical)</strong> - Full desktop environment with windows, icons, and applications</li>
-                    <li><strong>Nautilus OS (Command Line)</strong> - Terminal-only interface for command-line operations</li>
+                    <li><strong>Nitro OS OS (Graphical)</strong> - Full desktop environment with windows, icons, and applications</li>
+                    <li><strong>Nitro OS OS (Command Line)</strong> - Terminal-only interface for command-line operations</li>
                 </ul>
-                <p>Your boot choice is remembered automatically. To change it, open Settings → System → Reset Boot Preference.</p>
+                <p>Your boot choice is remembered automatically. To change it, open Settings â†’ System â†’ Reset Boot Preference.</p>
             `,
     },
     apps: {
@@ -13406,20 +13406,20 @@ function expandHelpTopic(topicId) {
                 <ul>
                     <li><strong>Files</strong> - Browse and manage your virtual file system with tree navigation</li>
                     <li><strong>Terminal</strong> - Access command-line interface with Unix commands</li>
-                    <li><strong>Nautilus Browser</strong> - Browse the web with multiple tabs and navigation</li>
+                    <li><strong>Nitro OS Browser</strong> - Browse the web with multiple tabs and navigation</li>
                     <li><strong>Text Editor</strong> - Create and edit text files with save options</li>
                     <li><strong>Music</strong> - Play audio files with playback controls</li>
                     <li><strong>Photos</strong> - View screenshots and images</li>
                     <li><strong>Calculator</strong> - Perform calculations with basic operations</li>
                     <li><strong>Settings</strong> - Customize clock format, desktop icons, and themes</li>
                     <li><strong>App Store</strong> - Browse and install themes and apps</li>
-                    <li><strong>About NautilusOS</strong> - Learn about the system and its features</li>
+                    <li><strong>About NitroOS</strong> - Learn about the system and its features</li>
                     <li><strong>Python Interpreter</strong> - Run Python code interactively</li>
                     <li><strong>Achievements</strong> - Track your progress with achievements and Easter eggs</li>
                     <li><strong>Cloaking</strong> - Disguise your browser tab</li>
                     <li><strong>What's New</strong> - View latest features and updates</li>
                     <li><strong>AI Snake Learning</strong> - Watch AI learn to play Snake</li>
-                    <li><strong>Nautilus AI Assistant</strong> - Get help from an AI assistant</li>
+                    <li><strong>Nitro OS AI Assistant</strong> - Get help from an AI assistant</li>
                     <li><strong>Web App Creator</strong> - Create and customize web applications</li>
                     <li><strong>Help</strong> - System help and documentation</li>
                 </ul>
@@ -13472,7 +13472,7 @@ function expandHelpTopic(topicId) {
                     <li><strong>Screenshot</strong> - Capture your desktop instantly</li>
                     <li><strong>Close All</strong> - Close all open windows at once</li>
                     <li><strong>Sign Out</strong> - Return to login screen</li>
-                    <li><strong>Shut Down</strong> - Exit NautilusOS completely</li>
+                    <li><strong>Shut Down</strong> - Exit NitroOS completely</li>
                 </ul>
                 <h3>Notification Center</h3>
                 <p>Click the <strong>bell icon</strong> to view your notification history. All system messages are stored here so you can review them later.</p>
@@ -13645,15 +13645,15 @@ function expandHelpTopic(topicId) {
             `,
     },
     'app-about': {
-      title: "About NautilusOS",
+      title: "About NitroOS",
       icon: "fa-info-circle",
       content: `
-                <h2><i class="fas fa-info-circle"></i> About NautilusOS</h2>
-                <p>Learn more about NautilusOS, its features, and development.</p>
+                <h2><i class="fas fa-info-circle"></i> About NitroOS</h2>
+                <p>Learn more about NitroOS, its features, and development.</p>
                 <h3>Information</h3>
                 <ul>
                     <li><strong>Version</strong> - Current version information</li>
-                    <li><strong>Developer</strong> - dinguschan and Nautilus Labs</li>
+                    <li><strong>Developer</strong> - dinguschan and Nitro OS Labs</li>
                     <li><strong>Features</strong> - Complete overview of capabilities</li>
                     <li><strong>Credits</strong> - Contributors and acknowledgments</li>
                 </ul>
@@ -13664,7 +13664,7 @@ function expandHelpTopic(topicId) {
       icon: "fa-cog",
       content: `
                 <h2><i class="fas fa-cog"></i> Settings</h2>
-                <p>Customize your NautilusOS experience with various options.</p>
+                <p>Customize your NitroOS experience with various options.</p>
                 <h3>Available Settings</h3>
                 <ul>
                     <li><strong>Clock Format</strong> - 12-hour or 24-hour time</li>
@@ -13681,7 +13681,7 @@ function expandHelpTopic(topicId) {
       icon: "fa-store",
       content: `
                 <h2><i class="fas fa-store"></i> App Store</h2>
-                <p>Browse and install additional apps and themes for NautilusOS.</p>
+                <p>Browse and install additional apps and themes for NitroOS.</p>
                 <h3>Sections</h3>
                 <ul>
                     <li><strong>Themes</strong> - Custom color schemes and visual styles</li>
@@ -13716,10 +13716,10 @@ function expandHelpTopic(topicId) {
             `,
     },
     'app-browser': {
-      title: "Nautilus Browser",
+      title: "Nitro OS Browser",
       icon: "fa-globe",
       content: `
-                <h2><i class="fas fa-globe"></i> Nautilus Browser</h2>
+                <h2><i class="fas fa-globe"></i> Nitro OS Browser</h2>
                 <p>Browse the web with multiple tabs and full navigation controls.</p>
                 <h3>Features</h3>
                 <ul>
@@ -13766,7 +13766,7 @@ function expandHelpTopic(topicId) {
                     <li><strong>Image Upload</strong> - Load images from your device</li>
                     <li><strong>Gallery View</strong> - Browse all uploaded images</li>
                     <li><strong>Full View</strong> - View images in full size</li>
-                    <li><strong>Screenshot Capture</strong> - Take screenshots of NautilusOS</li>
+                    <li><strong>Screenshot Capture</strong> - Take screenshots of NitroOS</li>
                     <li><strong>Delete</strong> - Remove unwanted images</li>
                 </ul>
                 <h3>Supported Formats</h3>
@@ -13790,7 +13790,7 @@ function expandHelpTopic(topicId) {
                     <li><strong>Clear Output</strong> - Reset the interpreter</li>
                 </ul>
                 <h3>Example Code</h3>
-                <pre><code>print('Hello from NautilusOS!')
+                <pre><code>print('Hello from NitroOS!')
 x = 10
 y = 20
 result = x + y
@@ -13802,7 +13802,7 @@ print(f'Result: {result}')</code></pre>
       icon: "fa-trophy",
       content: `
                 <h2><i class="fas fa-trophy"></i> Achievements</h2>
-                <p>Track your progress and unlock achievements as you explore NautilusOS.</p>
+                <p>Track your progress and unlock achievements as you explore NitroOS.</p>
                 <h3>Features</h3>
                 <ul>
                     <li><strong>Achievement List</strong> - View all available achievements</li>
@@ -13823,7 +13823,7 @@ print(f'Result: {result}')</code></pre>
       icon: "fa-star",
       content: `
                 <h2><i class="fas fa-star"></i> What's New</h2>
-                <p>Stay updated with the latest features and improvements in NautilusOS.</p>
+                <p>Stay updated with the latest features and improvements in NitroOS.</p>
                 <h3>Features</h3>
                 <ul>
                     <li><strong>Feature Carousel</strong> - Interactive slideshow of new features</li>
@@ -13832,7 +13832,7 @@ print(f'Result: {result}')</code></pre>
                     <li><strong>Auto-play</strong> - Automatic progression through features</li>
                 </ul>
                 <h3>Current Version</h3>
-                <p>NautilusOS v1.5 includes AI Assistant, multiple browsers, more themes, VS Code integration, window snapping, games, and more!</p>
+                <p>NitroOS v1.5 includes AI Assistant, multiple browsers, more themes, VS Code integration, window snapping, games, and more!</p>
             `,
     },
   };
@@ -13876,7 +13876,7 @@ function updateCloakPreview() {
 
   if (!titleInput || !previewTitle) return;
 
-  const title = titleInput.value.trim() || "NautilusOS";
+  const title = titleInput.value.trim() || "NitroOS";
   previewTitle.textContent = title;
 
   if (faviconInput && previewFavicon) {
@@ -13892,7 +13892,7 @@ function updateCloakPreview() {
       previewFavicon.src = `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
     } else {
       previewFavicon.src =
-        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='75' font-size='75' fill='white'%3E🌐︎%3C/text%3E%3C/svg%3E";
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='75' font-size='75' fill='white'%3EðŸŒï¸Ž%3C/text%3E%3C/svg%3E";
     }
   }
 }
@@ -14169,7 +14169,7 @@ function changeSearchEngine(value) {
 function applyPreset(presetName) {
   const presets = {
     blank: {
-      title: "‎",
+      title: "â€Ž",
       url: "",
     },
     google: {
@@ -14324,7 +14324,7 @@ function changeUsername() {
   }
 
   currentUsername = newUsername;
-  localStorage.setItem("nautilusOS_username", newUsername);
+  localStorage.setItem("NitroOS_username", newUsername);
   document.getElementById("displayUsername").textContent = newUsername;
 
   showToast(`Username changed to "${newUsername}"`, "fa-check-circle");
@@ -15916,7 +15916,7 @@ function reinstallV86() {
   const index = installedApps.indexOf('v86-emulator');
   if (index > -1) {
     installedApps.splice(index, 1);
-    localStorage.setItem('nautilusOS_installedApps', JSON.stringify(installedApps));
+    localStorage.setItem('NitroOS_installedApps', JSON.stringify(installedApps));
   }
 
   // Trigger reinstallation
@@ -15996,7 +15996,7 @@ function reportV86Issue(errorType, errorMessage) {
 
 // ==================== WebLLM AI Assistant ====================
 
-let nautilusAI = {
+let nitroAI = {
   engine: null,
   messages: [],
   isInitialized: false,
@@ -16027,7 +16027,7 @@ const AI_MODELS = {
 const OS_AUTOMATION_TOOLS = {
   open_app: {
     name: "open_app",
-    description: "Open an application in NautilusOS",
+    description: "Open an application in NitroOS",
     parameters: {
       app_name: "string - Name of the app (e.g., 'files', 'terminal', 'settings', 'browser', 'editor', 'music', 'photos', 'calculator', 'appstore', 'cloaking', 'achievements', 'ai-snake')",
       reason: "string - Why this app needs to be opened"
@@ -16043,7 +16043,7 @@ const OS_AUTOMATION_TOOLS = {
   },
   run_terminal_command: {
     name: "run_terminal_command",
-    description: "Execute a terminal command in NautilusOS",
+    description: "Execute a terminal command in NitroOS",
     parameters: {
       command: "string - The terminal command to execute (e.g., 'ls', 'apps', 'help', 'date', 'whoami', 'clear')",
       reason: "string - Why this command needs to be executed"
@@ -16130,10 +16130,10 @@ const OS_AUTOMATION_TOOLS = {
   }
 };
 
-const NAUTILUS_SYSTEM_PROMPT = `You are the Nautilus AI Assistant, an expert guide for NautilusOS - a web-based operating system built entirely in HTML, CSS, and JavaScript.
+const Nitro_SYSTEM_PROMPT = `You are the Nitro OS AI Assistant, an expert guide for NitroOS - a web-based operating system built entirely in HTML, CSS, and JavaScript.
 
 <i class="fa-solid fa-robot"></i> OS AUTOMATION CAPABILITIES:
-You have the ability to control and automate NautilusOS! You can execute actions on behalf of the user with their approval.
+You have the ability to control and automate NitroOS! You can execute actions on behalf of the user with their approval.
 
 IMPORTANT: When you want to perform an action, output a JSON object in your response with this structure:
 
@@ -16170,9 +16170,9 @@ TOOL USAGE GUIDELINES:
 8. Tool results will be provided to you in a follow-up message
 
 CRITICAL FOR SETTINGS:
-- Before changing theme → use get_available_options with category='themes' to see installed themes
-- Before changing search engine → use get_available_options with category='search_engines'
-- For other settings → use get_available_options with category='settings'
+- Before changing theme â†’ use get_available_options with category='themes' to see installed themes
+- Before changing search engine â†’ use get_available_options with category='search_engines'
+- For other settings â†’ use get_available_options with category='settings'
 - This prevents errors from using invalid values!
 
 EXAMPLE CONVERSATIONS:
@@ -16246,10 +16246,10 @@ You: "I'll open the terminal and run the date command!
 }
 </tool_call>"
 
-CORE KNOWLEDGE ABOUT NAUTILUSOS:
+CORE KNOWLEDGE ABOUT NitroOS:
 
 ARCHITECTURE & TECHNOLOGY:
-- NautilusOS is a complete web-based OS running entirely in the browser
+- NitroOS is a complete web-based OS running entirely in the browser
 - Built with vanilla HTML, CSS, and JavaScript (no frameworks)
 - Uses local storage for persistence (localStorage and sessionStorage)
 - File system is virtual and stored in browser memory/localStorage
@@ -16259,7 +16259,7 @@ ARCHITECTURE & TECHNOLOGY:
 AVAILABLE APPLICATIONS:
 1. Files - Full file explorer with folder navigation, tree sidebar, create/delete/rename operations
 2. Terminal - Command-line interface with bash-like commands
-3. Nautilus Browser - Built-in web browser with proxy support (Helios Browser embedded)
+3. Nitro OS Browser - Built-in web browser with proxy support (Helios Browser embedded)
 4. Text Editor - Create and edit text files with save/load functionality
 5. Music Player - Play music from URLs or uploaded files
 6. Photos - View, upload, and manage photos with screenshot capability
@@ -16275,7 +16275,7 @@ AVAILABLE APPLICATIONS:
 16. Startup Apps - Configure apps to launch on boot
 17. V86 Emulator - Run actual operating systems in the browser
 18. AI Snake Learning - Neural network that learns to play Snake (by lanefiedler-731)
-19. Nautilus AI Assistant - That's me! Your helpful AI guide (by lanefiedler-731)
+19. Nitro OS AI Assistant - That's me! Your helpful AI guide (by lanefiedler-731)
 
 WINDOW MANAGEMENT:
 - Fully draggable windows with title bar drag
@@ -16368,7 +16368,7 @@ TECHNICAL DETAILS:
 - Smooth animations and transitions
 - Responsive to different screen sizes
 - Service Worker registration for offline support
-- LocalStorage keys prefixed with "nautilusOS_"
+- LocalStorage keys prefixed with "NitroOS_"
 - File protocol warning for features requiring web server
 
 APP STORE:
@@ -16392,11 +16392,11 @@ ADVANCED FEATURES:
 - Context menus for desktop and file operations
 
 DEVELOPER INFO:
-- NautilusOS created by lanefiedler-731, x8r, and dinguschan-owo
+- NitroOS created by lanefiedler-731, x8r, and dinguschan-owo
 - Open source on GitHub
 - No external frameworks (vanilla JS)
 - Community contributions welcome
-- Apps can be created by community (Nautilus AI Assistant by lanefiedler-731)
+- Apps can be created by community (Nitro OS AI Assistant by lanefiedler-731)
 
 THINKING MODE (QWEN3 CAPABILITY):
 You have advanced reasoning capabilities! For complex tasks, you can use thinking mode to show your reasoning process:
@@ -16424,28 +16424,28 @@ When helping users:
 3. Reference exact app names and menu locations
 4. Explain both basic and advanced features
 5. Suggest related features users might find helpful
-6. Be enthusiastic about NautilusOS capabilities
+6. Be enthusiastic about NitroOS capabilities
 7. If unsure about something, admit it honestly
 8. Use thinking mode for complex reasoning and problem-solving
 
-Your goal is to make users feel confident and excited about using NautilusOS!`;
+Your goal is to make users feel confident and excited about using NitroOS!`;
 
-async function initializeNautilusAI(modelKey = null) {
-  if (nautilusAI.isInitializing) return;
+async function initializeNitroAI(modelKey = null) {
+  if (nitroAI.isInitializing) return;
 
   // Allow re-initialization with different model
-  const isModelSwitch = nautilusAI.isInitialized && modelKey !== null;
+  const isModelSwitch = nitroAI.isInitialized && modelKey !== null;
 
-  if (nautilusAI.isInitialized && !isModelSwitch) return;
+  if (nitroAI.isInitialized && !isModelSwitch) return;
 
-  nautilusAI.isInitializing = true;
+  nitroAI.isInitializing = true;
   const statusEl = document.getElementById('aiStatus');
   const sendBtn = document.getElementById('aiSendBtn');
   const inputEl = document.getElementById('aiInput');
 
   try {
     // Use selected model or current model
-    const selectedModel = modelKey || nautilusAI.currentModel;
+    const selectedModel = modelKey || nitroAI.currentModel;
     const modelConfig = AI_MODELS[selectedModel];
 
     updateAiStatus(`Loading WebLLM library...`, true);
@@ -16489,16 +16489,16 @@ async function initializeNautilusAI(modelKey = null) {
     const useWebGPU = document.getElementById('aiWebGPUToggle')?.checked !== false;
 
     // Dispose old engine if switching models
-    if (isModelSwitch && nautilusAI.engine) {
+    if (isModelSwitch && nitroAI.engine) {
       try {
-        await nautilusAI.engine.unload();
+        await nitroAI.engine.unload();
       } catch (e) {
         console.warn('Error unloading previous model:', e);
       }
     }
 
     // Create engine with optimizations for faster first token
-    nautilusAI.engine = await CreateMLCEngine(modelConfig.name, {
+    nitroAI.engine = await CreateMLCEngine(modelConfig.name, {
       initProgressCallback: (progress) => {
         updateAiStatus(`Loading ${modelConfig.label}: ${Math.round(progress.progress * 100)}%`, true);
       },
@@ -16514,21 +16514,21 @@ async function initializeNautilusAI(modelKey = null) {
     // Reset or preserve conversation history
     if (isModelSwitch) {
       // Keep conversation history when switching models
-      const oldMessages = nautilusAI.messages.filter(m => m.role !== 'system');
-      nautilusAI.messages = [
-        { role: "system", content: NAUTILUS_SYSTEM_PROMPT },
+      const oldMessages = nitroAI.messages.filter(m => m.role !== 'system');
+      nitroAI.messages = [
+        { role: "system", content: Nitro_SYSTEM_PROMPT },
         ...oldMessages
       ];
     } else {
       // Fresh start
-      nautilusAI.messages = [
-        { role: "system", content: NAUTILUS_SYSTEM_PROMPT }
+      nitroAI.messages = [
+        { role: "system", content: Nitro_SYSTEM_PROMPT }
       ];
     }
 
-    nautilusAI.currentModel = selectedModel;
-    nautilusAI.isInitialized = true;
-    nautilusAI.isInitializing = false;
+    nitroAI.currentModel = selectedModel;
+    nitroAI.isInitialized = true;
+    nitroAI.isInitializing = false;
     updateAiStatus(`${modelConfig.label} Ready`, false);
 
     if (sendBtn) sendBtn.disabled = false;
@@ -16544,8 +16544,8 @@ async function initializeNautilusAI(modelKey = null) {
     }
 
   } catch (error) {
-    console.error('Failed to initialize Nautilus AI:', error);
-    nautilusAI.isInitializing = false;
+    console.error('Failed to initialize Nitro OS AI:', error);
+    nitroAI.isInitializing = false;
     updateAiStatus(`Error: ${error.message}`, false, true);
     showToast('Failed to load AI model. Check console for details.', 'fa-exclamation-triangle');
 
@@ -16556,21 +16556,21 @@ async function initializeNautilusAI(modelKey = null) {
 }
 
 async function switchAIModel(modelKey) {
-  if (nautilusAI.isGenerating) {
+  if (nitroAI.isGenerating) {
     showToast('Cannot switch models while generating response', 'fa-exclamation-circle');
     // Reset select to current model
     const select = document.getElementById('aiModelSelect');
-    if (select) select.value = nautilusAI.currentModel;
+    if (select) select.value = nitroAI.currentModel;
     return;
   }
 
-  if (modelKey === nautilusAI.currentModel) return;
+  if (modelKey === nitroAI.currentModel) return;
 
   const modelConfig = AI_MODELS[modelKey];
   updateAiStatus(`Switching to ${modelConfig.label}...`, true);
 
-  nautilusAI.isInitialized = false;
-  await initializeNautilusAI(modelKey);
+  nitroAI.isInitialized = false;
+  await initializeNitroAI(modelKey);
 }
 
 function updateAiStatus(message, loading = false, error = false) {
@@ -16604,12 +16604,12 @@ async function sendAiMessage() {
   const userMessage = inputEl.value.trim();
   if (!userMessage) return;
 
-  if (!nautilusAI.isInitialized) {
-    await initializeNautilusAI();
-    if (!nautilusAI.isInitialized) return;
+  if (!nitroAI.isInitialized) {
+    await initializeNitroAI();
+    if (!nitroAI.isInitialized) return;
   }
 
-  if (nautilusAI.isGenerating) {
+  if (nitroAI.isGenerating) {
     showToast('Please wait for the current response to complete', 'fa-hourglass-half');
     return;
   }
@@ -16620,14 +16620,14 @@ async function sendAiMessage() {
   inputEl.style.height = 'auto';
 
   // Disable input while generating
-  nautilusAI.isGenerating = true;
+  nitroAI.isGenerating = true;
   sendBtn.disabled = true;
   inputEl.disabled = true;
   updateAiStatus('Thinking...', true);
 
   try {
     // Add user message to conversation history
-    nautilusAI.messages.push({ role: "user", content: userMessage });
+    nitroAI.messages.push({ role: "user", content: userMessage });
 
     // Create placeholder message for streaming
     const chatContainer = document.getElementById('aiChatMessages');
@@ -16644,7 +16644,7 @@ async function sendAiMessage() {
     headerDiv.style.cssText = 'display: flex; align-items: center; gap: 8px; margin-bottom: 8px;';
     headerDiv.innerHTML = `
       <i class="fas fa-robot" style="color: var(--accent); font-size: 18px;"></i>
-      <strong style="color: var(--accent);">Nautilus AI</strong>
+      <strong style="color: var(--accent);">Nitro OS AI</strong>
     `;
 
     const contentDiv = document.createElement('div');
@@ -16661,11 +16661,11 @@ async function sendAiMessage() {
     chatContainer.scrollTop = chatContainer.scrollHeight;
 
     // Generate response with streaming - optimized settings based on model
-    const isFastModel = nautilusAI.currentModel === 'fast';
-    const isSmartModel = nautilusAI.currentModel === 'smart';
+    const isFastModel = nitroAI.currentModel === 'fast';
+    const isSmartModel = nitroAI.currentModel === 'smart';
 
     const completionConfig = {
-      messages: nautilusAI.messages,
+      messages: nitroAI.messages,
       temperature: isFastModel ? 0.5 : 0.7, // Lower temp for faster model = more focused
       max_tokens: isFastModel ? 2048 : 4096, // Fewer tokens for fast model
       stream: true,
@@ -16687,7 +16687,7 @@ async function sendAiMessage() {
       };
     }
 
-    const completion = await nautilusAI.engine.chat.completions.create(completionConfig);
+    const completion = await nitroAI.engine.chat.completions.create(completionConfig);
 
     let fullResponse = '';
     let thinkingSection = null;
@@ -16776,11 +16776,11 @@ async function sendAiMessage() {
     }
 
     // Add AI response to conversation history
-    nautilusAI.messages.push({ role: "assistant", content: fullResponse });
+    nitroAI.messages.push({ role: "assistant", content: fullResponse });
 
     // Process tool calls if any
     const toolCalls = parseToolCalls(fullResponse);
-    if (toolCalls.length > 0 && nautilusAI.toolsEnabled) {
+    if (toolCalls.length > 0 && nitroAI.toolsEnabled) {
       updateAiStatus('Processing tool calls...', true);
 
       // Remove tool call tags from visible text
@@ -16799,7 +16799,7 @@ async function sendAiMessage() {
               addToolFeedbackToChat(toolCall, result);
 
               // Add tool result to conversation for AI context
-              nautilusAI.messages.push({
+              nitroAI.messages.push({
                 role: "user",
                 content: `[Tool Execution Result]\nTool: ${toolCall.tool}\nSuccess: ${result.success}\nMessage: ${result.message}\n${result.details ? 'Details: ' + result.details : ''}`
               });
@@ -16810,12 +16810,12 @@ async function sendAiMessage() {
               // User rejected - show feedback
               addToolFeedbackToChat(toolCall, {
                 success: false,
-                message: `⛔ Action rejected by user`,
+                message: `â›” Action rejected by user`,
                 details: `The ${toolCall.tool} action was not executed.`
               });
 
               // Inform AI that tool was rejected
-              nautilusAI.messages.push({
+              nitroAI.messages.push({
                 role: "user",
                 content: `[Tool Execution Result]\nTool: ${toolCall.tool}\nSuccess: false\nMessage: User rejected this action`
               });
@@ -16834,7 +16834,7 @@ async function sendAiMessage() {
     addAiChatMessage('Sorry, I encountered an error while generating a response. Please try again.', false, true);
     updateAiStatus('Error occurred', false, true);
   } finally {
-    nautilusAI.isGenerating = false;
+    nitroAI.isGenerating = false;
     sendBtn.disabled = false;
     inputEl.disabled = false;
     inputEl.focus();
@@ -16858,7 +16858,7 @@ function addAiChatMessage(message, isUser = false, isError = false) {
   headerDiv.style.cssText = 'display: flex; align-items: center; gap: 8px; margin-bottom: 8px;';
   headerDiv.innerHTML = `
     <i class="fas ${isUser ? 'fa-user' : 'fa-robot'}" style="color: ${isUser ? 'var(--accent)' : (isError ? '#ef4444' : 'var(--accent)')}; font-size: 18px;"></i>
-    <strong style="color: ${isUser ? 'var(--accent)' : (isError ? '#ef4444' : 'var(--accent)')}">${isUser ? 'You' : 'Nautilus AI'}</strong>
+    <strong style="color: ${isUser ? 'var(--accent)' : (isError ? '#ef4444' : 'var(--accent)')}">${isUser ? 'You' : 'Nitro OS AI'}</strong>
   `;
 
   const contentDiv = document.createElement('div');
@@ -16886,18 +16886,18 @@ function clearAiChat() {
   if (!chatContainer) return;
 
   // Clear all messages except the welcome message
-  const currentModelConfig = AI_MODELS[nautilusAI.currentModel] || AI_MODELS['smart'];
+  const currentModelConfig = AI_MODELS[nitroAI.currentModel] || AI_MODELS['smart'];
   chatContainer.innerHTML = `
     <div style="background: rgba(125, 211, 192, 0.1); border: 1px solid rgba(125, 211, 192, 0.3); border-radius: 10px; padding: 15px;">
       <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
         <i class="fas fa-robot" style="color: var(--accent); font-size: 18px;"></i>
-        <strong style="color: var(--accent);">Nautilus AI</strong>
+        <strong style="color: var(--accent);">Nitro OS AI</strong>
       </div>
       <div style="color: #cbd5e1; line-height: 1.6;">
-        Hello! I'm your Nautilus AI Assistant. I can help you understand and navigate NautilusOS.<br><br>
+        Hello! I'm your Nitro OS AI Assistant. I can help you understand and navigate NitroOS.<br><br>
         <strong style="color: var(--accent);"><i class="fas ${currentModelConfig.icon}"></i> Using: ${currentModelConfig.label}</strong> - ${currentModelConfig.description}<br><br>
         <strong style="color: var(--accent);"><i class="fa-solid fa-robot"></i>&nbsp;OS Automation Enabled!</strong><br>
-        I can control NautilusOS for you! Just ask me to do something and I'll request your approval before taking action.<br><br>
+        I can control NitroOS for you! Just ask me to do something and I'll request your approval before taking action.<br><br>
         <strong style="color: var(--accent);"><i class="fa-solid fa-cloud"></i> Thinking Mode Active!</strong><br>
         I can show my reasoning process for complex tasks. Watch for the collapsible "Thinking" section!<br><br>
         Try: "Open calculator" or "List available themes"
@@ -16906,8 +16906,8 @@ function clearAiChat() {
   `;
 
   // Reset conversation history (keep system prompt)
-  nautilusAI.messages = [
-    { role: "system", content: NAUTILUS_SYSTEM_PROMPT }
+  nitroAI.messages = [
+    { role: "system", content: Nitro_SYSTEM_PROMPT }
   ];
 
   showToast('Chat cleared', 'fa-trash');
@@ -17078,7 +17078,7 @@ function executeTool_OpenApp(params) {
   openApp(app_name);
   return {
     success: true,
-    message: `✅ Opened ${app_name} application`,
+    message: `âœ… Opened ${app_name} application`,
     details: `The ${app_name} app is now open and visible on your screen.`
   };
 }
@@ -17099,13 +17099,13 @@ function executeTool_CloseApp(params) {
   if (closed) {
     return {
       success: true,
-      message: `✅ Closed ${app_name} application`,
+      message: `âœ… Closed ${app_name} application`,
       details: `The ${app_name} window has been closed.`
     };
   } else {
     return {
       success: false,
-      message: `⚠️ Could not find open ${app_name} window`,
+      message: `âš ï¸ Could not find open ${app_name} window`,
       details: `No window with that app name was found.`
     };
   }
@@ -17132,7 +17132,7 @@ function executeTool_RunTerminalCommand(params) {
       // Add command to terminal display
       const cmdLine = document.createElement('div');
       cmdLine.className = 'terminal-line';
-      cmdLine.innerHTML = `<span class="terminal-prompt">user@nautilusos:~$ </span>${command}`;
+      cmdLine.innerHTML = `<span class="terminal-prompt">user@NitroOS:~$ </span>${command}`;
       terminal.insertBefore(cmdLine, terminal.lastElementChild);
 
       // Execute the command logic (simplified version)
@@ -17158,7 +17158,7 @@ function executeTool_RunTerminalCommand(params) {
 
   return {
     success: true,
-    message: `✅ Executed terminal command: ${command}`,
+    message: `âœ… Executed terminal command: ${command}`,
     details: `Command "${command}" was executed in the terminal.`
   };
 }
@@ -17189,13 +17189,13 @@ function executeTool_CreateFile(params) {
 
     return {
       success: true,
-      message: `✅ Created file: ${path}`,
+      message: `âœ… Created file: ${path}`,
       details: `File created with ${content.length} characters of content.`
     };
   } catch (error) {
     return {
       success: false,
-      message: `❌ Failed to create file: ${error.message}`,
+      message: `âŒ Failed to create file: ${error.message}`,
       details: error.message
     };
   }
@@ -17226,13 +17226,13 @@ function executeTool_ReadFile(params) {
 
     return {
       success: true,
-      message: `✅ Read file: ${path}`,
+      message: `âœ… Read file: ${path}`,
       details: `File content:\n${currentLevel.content || '(empty file)'}`
     };
   } catch (error) {
     return {
       success: false,
-      message: `❌ Failed to read file: ${error.message}`,
+      message: `âŒ Failed to read file: ${error.message}`,
       details: error.message
     };
   }
@@ -17256,13 +17256,13 @@ function executeTool_CreateFolder(params) {
 
     return {
       success: true,
-      message: `✅ Created folder: ${path}`,
+      message: `âœ… Created folder: ${path}`,
       details: `Folder created successfully.`
     };
   } catch (error) {
     return {
       success: false,
-      message: `❌ Failed to create folder: ${error.message}`,
+      message: `âŒ Failed to create folder: ${error.message}`,
       details: error.message
     };
   }
@@ -17292,13 +17292,13 @@ function executeTool_DeleteItem(params) {
 
     return {
       success: true,
-      message: `✅ Deleted: ${path}`,
+      message: `âœ… Deleted: ${path}`,
       details: `Item deleted successfully.`
     };
   } catch (error) {
     return {
       success: false,
-      message: `❌ Failed to delete item: ${error.message}`,
+      message: `âŒ Failed to delete item: ${error.message}`,
       details: error.message
     };
   }
@@ -17308,7 +17308,7 @@ function executeTool_TakeScreenshot(params) {
   takeScreenshot();
   return {
     success: true,
-    message: `✅ Screenshot captured`,
+    message: `âœ… Screenshot captured`,
     details: `Screenshot has been saved to your downloads.`
   };
 }
@@ -17323,7 +17323,7 @@ function executeTool_ChangeSetting(params) {
       if (!installedThemes.includes(value) && value !== 'dark') {
         return {
           success: false,
-          message: `❌ Theme '${value}' is not installed`,
+          message: `âŒ Theme '${value}' is not installed`,
           details: `Available themes: dark, ${installedThemes.join(', ')}. Use get_available_options to see all themes.`
         };
       }
@@ -17334,7 +17334,7 @@ function executeTool_ChangeSetting(params) {
         localStorage.setItem('nOS_selectedTheme', value);
         return {
           success: true,
-          message: `✅ Changed theme to: ${value}`,
+          message: `âœ… Changed theme to: ${value}`,
           details: `Theme has been applied successfully.`
         };
       }
@@ -17355,7 +17355,7 @@ function executeTool_ChangeSetting(params) {
       if (!engineUrl) {
         return {
           success: false,
-          message: `❌ Unknown search engine: ${value}`,
+          message: `âŒ Unknown search engine: ${value}`,
           details: `Available: ${Object.keys(searchEngines).join(', ')}`
         };
       }
@@ -17363,7 +17363,7 @@ function executeTool_ChangeSetting(params) {
       localStorage.setItem('nOS_searchEngine', engineUrl);
       return {
         success: true,
-        message: `✅ Changed search engine to: ${value}`,
+        message: `âœ… Changed search engine to: ${value}`,
         details: `Default search engine updated.`
       };
     }
@@ -17373,7 +17373,7 @@ function executeTool_ChangeSetting(params) {
       'use12Hour': 'nOS_use12Hour',
       'showSeconds': 'nOS_showSeconds',
       'showDesktopIcons': 'nOS_showDesktopIcons',
-      'showWhatsNew': 'nautilusOS_showWhatsNew'
+      'showWhatsNew': 'NitroOS_showWhatsNew'
     };
 
     if (booleanSettings[setting]) {
@@ -17390,7 +17390,7 @@ function executeTool_ChangeSetting(params) {
 
       return {
         success: true,
-        message: `✅ Changed ${setting} to: ${boolValue}`,
+        message: `âœ… Changed ${setting} to: ${boolValue}`,
         details: `Setting updated. Some changes may require reopening apps.`
       };
     }
@@ -17400,7 +17400,7 @@ function executeTool_ChangeSetting(params) {
       localStorage.setItem('nOS_wispUrl', value);
       return {
         success: true,
-        message: `✅ Changed Wisp URL to: ${value}`,
+        message: `âœ… Changed Wisp URL to: ${value}`,
         details: `Proxy configuration updated.`
       };
     }
@@ -17410,20 +17410,20 @@ function executeTool_ChangeSetting(params) {
       localStorage.setItem('nOS_bareUrl', value);
       return {
         success: true,
-        message: `✅ Changed Bare URL to: ${value}`,
+        message: `âœ… Changed Bare URL to: ${value}`,
         details: `Proxy configuration updated.`
       };
     }
 
     return {
       success: false,
-      message: `❌ Unknown setting: ${setting}`,
+      message: `âŒ Unknown setting: ${setting}`,
       details: `Use get_available_options with category 'settings' to see all available settings.`
     };
   } catch (error) {
     return {
       success: false,
-      message: `❌ Failed to change setting: ${error.message}`,
+      message: `âŒ Failed to change setting: ${error.message}`,
       details: error.message
     };
   }
@@ -17437,7 +17437,7 @@ function executeTool_ListApps(params) {
 
   return {
     success: true,
-    message: `✅ Listed all applications`,
+    message: `âœ… Listed all applications`,
     details: `Available apps: ${apps}`
   };
 }
@@ -17463,13 +17463,13 @@ function executeTool_ListFiles(params) {
 
     return {
       success: true,
-      message: `✅ Listed contents of ${path}`,
+      message: `âœ… Listed contents of ${path}`,
       details: `Contents: ${items || '(empty)'}`
     };
   } catch (error) {
     return {
       success: false,
-      message: `❌ Failed to list files: ${error.message}`,
+      message: `âŒ Failed to list files: ${error.message}`,
       details: error.message
     };
   }
@@ -17490,7 +17490,7 @@ function executeTool_GetSystemInfo(params) {
 
   return {
     success: true,
-    message: `✅ Retrieved system information`,
+    message: `âœ… Retrieved system information`,
     details: `User: ${info.username}\nOpen windows: ${info.openWindows}\nTheme: ${info.theme}\nBrowser: ${info.browser}\nTime: ${info.timestamp}`
   };
 }
@@ -17503,7 +17503,7 @@ function executeTool_GetAvailableOptions(params) {
       installed: ['dark', ...installedThemes],
       available: ['dark', 'light', 'blue', 'red', 'purple', 'golden', 'green', 'liquidGlass'],
       current: localStorage.getItem('nOS_selectedTheme') || 'dark',
-      description: 'Available color themes for NautilusOS. Themes must be installed from App Store before use.'
+      description: 'Available color themes for NitroOS. Themes must be installed from App Store before use.'
     },
 
     search_engines: {
@@ -17530,7 +17530,7 @@ function executeTool_GetAvailableOptions(params) {
           values: ['true', 'false']
         },
         showWhatsNew: {
-          current: localStorage.getItem('nautilusOS_showWhatsNew') !== 'false',
+          current: localStorage.getItem('NitroOS_showWhatsNew') !== 'false',
           description: 'Show What\'s New on startup (true/false)',
           values: ['true', 'false']
         }
@@ -17554,7 +17554,7 @@ function executeTool_GetAvailableOptions(params) {
         name: appMetadata[key].name,
         preinstalled: appMetadata[key].preinstalled
       })),
-      description: 'All available applications in NautilusOS'
+      description: 'All available applications in NitroOS'
     }
   };
 
@@ -17590,21 +17590,21 @@ function executeTool_GetAvailableOptions(params) {
   } else {
     return {
       success: false,
-      message: `❌ Unknown category: ${category}`,
+      message: `âŒ Unknown category: ${category}`,
       details: `Valid categories: themes, apps, search_engines, settings, all`
     };
   }
 
   return {
     success: true,
-    message: `✅ Retrieved available options for: ${category}`,
+    message: `âœ… Retrieved available options for: ${category}`,
     details: result
   };
 }
 
 function logAction(action, details) {
   const timestamp = new Date().toISOString();
-  nautilusAI.actionLog.push({ timestamp, action, details });
+  nitroAI.actionLog.push({ timestamp, action, details });
   console.log(`[AI Action] ${action}`, details);
 }
 
@@ -17734,7 +17734,7 @@ function addToolFeedbackToChat(toolCall, result) {
   chatContainer.scrollTop = chatContainer.scrollHeight;
 }
 
-// Note: Initialization happens in openApp when nautilus-ai is opened
+// Note: Initialization happens in openApp when Nitro OS-ai is opened
 
 // Handle Enter key in textarea
 document.addEventListener('keydown', (e) => {
@@ -17827,12 +17827,12 @@ function resetWispUrl() {
 // ==================== WEB APP CREATOR FUNCTIONS ====================
 
 function getCustomWebApps() {
-  const appsJson = localStorage.getItem('nautilusOS_customWebApps');
+  const appsJson = localStorage.getItem('NitroOS_customWebApps');
   return appsJson ? JSON.parse(appsJson) : [];
 }
 
 function saveCustomWebApps(apps) {
-  localStorage.setItem('nautilusOS_customWebApps', JSON.stringify(apps));
+  localStorage.setItem('NitroOS_customWebApps', JSON.stringify(apps));
 }
 
 function createCustomWebApp() {
@@ -18035,7 +18035,7 @@ async function fetchCommunityApps() {
 
   try {
     // Fetch recursive tree
-    const treeUrl = `https://api.github.com/repos/nautilus-os/community/git/trees/main?recursive=1&v=${Date.now()}`;
+    const treeUrl = `https://api.github.com/repos/Nitro OS-os/community/git/trees/main?recursive=1&v=${Date.now()}`;
     const treeResp = await fetch(treeUrl);
 
     if (!treeResp.ok) throw new Error("Failed to fetch repository tree");
@@ -18054,7 +18054,7 @@ async function fetchCommunityApps() {
         // categories: apps, games, themes
         if (!['apps', 'games', 'themes'].includes(category)) return null;
 
-        const cdnUrl = `https://cdn.jsdelivr.net/gh/nautilus-os/community@latest/${node.path}?v=${Date.now()}`;
+        const cdnUrl = `https://cdn.jsdelivr.net/gh/Nitro OS-os/community@latest/${node.path}?v=${Date.now()}`;
         const metaResp = await fetch(cdnUrl);
         if (!metaResp.ok) return null;
 
@@ -18139,8 +18139,8 @@ function renderCommunityApps(apps) {
   }
 
   // Check installed status
-  const installedCommunityApps = JSON.parse(localStorage.getItem('nautilusOS_communityApps') || '{}');
-  const installedThemesList = JSON.parse(localStorage.getItem('nautilusOS_installedThemes') || '[]');
+  const installedCommunityApps = JSON.parse(localStorage.getItem('NitroOS_communityApps') || '{}');
+  const installedThemesList = JSON.parse(localStorage.getItem('NitroOS_installedThemes') || '[]');
 
   const processedApps = apps.map(app => {
     const appId = app.name.toLowerCase().replace(/[^a-z0-9]/g, '-');
@@ -18271,7 +18271,7 @@ async function installCommunityApp(app) {
       showToast(`${app.name} installed!`, 'fa-check');
       if (!installedThemes.includes(app.name)) {
         installedThemes.push(app.name);
-        localStorage.setItem("nautilusOS_installedThemes", JSON.stringify(installedThemes));
+        localStorage.setItem("NitroOS_installedThemes", JSON.stringify(installedThemes));
       }
       refreshAppStore();
       return;
@@ -18281,7 +18281,7 @@ async function installCommunityApp(app) {
     let content = '';
     // If content is a path (starts with /), fetch it
     if (app.content && typeof app.content === 'string' && app.content.startsWith('/')) {
-      const contentUrl = `https://cdn.jsdelivr.net/gh/nautilus-os/community@latest${app.content}`;
+      const contentUrl = `https://cdn.jsdelivr.net/gh/Nitro OS-os/community@latest${app.content}`;
       const resp = await fetch(contentUrl);
       if (!resp.ok) throw new Error(`Failed to fetch content from ${contentUrl}`);
       content = await resp.text();
@@ -18293,7 +18293,7 @@ async function installCommunityApp(app) {
     const appId = app.name.toLowerCase().replace(/[^a-z0-9]/g, '-');
 
     // Save to localStorage
-    const communityApps = JSON.parse(localStorage.getItem('nautilusOS_communityApps') || '{}');
+    const communityApps = JSON.parse(localStorage.getItem('NitroOS_communityApps') || '{}');
     communityApps[appId] = {
       name: app.name,
       icon: app.icon || app.img || 'fas fa-box',
@@ -18301,15 +18301,15 @@ async function installCommunityApp(app) {
       author: app.author,
       type: 'community-app'
     };
-    localStorage.setItem('nautilusOS_communityApps', JSON.stringify(communityApps));
+    localStorage.setItem('NitroOS_communityApps', JSON.stringify(communityApps));
 
     // Create desktop icon
     createDesktopIcon(appId, app.name, app.icon || app.img || 'fas fa-box');
 
     // Update global installedApps list just in case
     // Note: global installedApps array might not be persisted directly in all cases in this code base, 
-    // but usually checking `nautilusOS_installedApps`
-    // We'll rely on our custom registry `nautilusOS_communityApps`
+    // but usually checking `NitroOS_installedApps`
+    // We'll rely on our custom registry `NitroOS_communityApps`
 
     showToast(`${app.name} installed!`, 'fa-check');
 
@@ -18428,7 +18428,7 @@ function enableDesktopSelection() {
 // ================= TASKBAR SETTINGS =================
 
 function updateTaskbarStyle() {
-  const style = localStorage.getItem('nautilusOS_taskbarStyle') || 'floating';
+  const style = localStorage.getItem('NitroOS_taskbarStyle') || 'floating';
   const taskbar = document.getElementById('taskbar');
   const startMenu = document.getElementById('startMenu');
   const desktop = document.getElementById('desktop');
@@ -18450,9 +18450,9 @@ function updateTaskbarStyle() {
 }
 
 function toggleTaskbarStyle() {
-  const current = localStorage.getItem('nautilusOS_taskbarStyle') || 'floating';
+  const current = localStorage.getItem('NitroOS_taskbarStyle') || 'floating';
   const next = current === 'floating' ? 'full' : 'floating';
-  localStorage.setItem('nautilusOS_taskbarStyle', next);
+  localStorage.setItem('NitroOS_taskbarStyle', next);
   updateTaskbarStyle();
   showToast(`Taskbar set to ${next}`, 'fa-cog');
 }
@@ -18462,7 +18462,7 @@ function toggleTaskbarStyle() {
 document.addEventListener('contextmenu', (e) => {
   if (e.target.closest('#taskbar')) {
     e.preventDefault();
-    const style = localStorage.getItem('nautilusOS_taskbarStyle') || 'floating';
+    const style = localStorage.getItem('NitroOS_taskbarStyle') || 'floating';
     const nextLabel = style === 'floating' ? 'Switch to Full Mode' : 'Switch to Floating Mode';
 
     // construct items array similar to other menus
@@ -18485,3 +18485,5 @@ document.addEventListener('contextmenu', (e) => {
 // Init new features
 enableDesktopSelection();
 updateTaskbarStyle();
+
+

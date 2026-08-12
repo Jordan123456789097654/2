@@ -1,4 +1,4 @@
-!(function () {
+﻿!(function () {
   "use strict";
   const e = MessagePort.prototype.postMessage;
   let t = null;
@@ -134,3 +134,5 @@
     console.debug("bare-mux: running v2.1.7 (build c56d286)");
 })();
 //# sourceMappingURL=worker.js.map
+
+

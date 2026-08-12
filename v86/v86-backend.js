@@ -1,4 +1,4 @@
-/**
+﻿/**
  * V86 Backend Implementation
  * Handles the core V86 emulator functionality with real V86 WASM
  */
@@ -663,3 +663,5 @@ if (typeof module !== 'undefined' && module.exports) {
 } else if (typeof window !== 'undefined') {
     window.V86Backend = V86Backend;
 }
+
+
