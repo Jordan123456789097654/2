@@ -1,4 +1,4 @@
-// ==================== NAUTILUS BIOS SYSTEM ====================
+// ==================== NITRO BIOS SYSTEM ====================
 // Press Delete, ~, or ` during boot to enter BIOS
 (function () {
   const bootloader = document.getElementById('bootloader');
@@ -35,7 +35,7 @@
     unlockAchievement("power-user");
     // Create BIOS overlay
     const biosOverlay = document.createElement('div');
-    biosOverlay.id = 'nautilusBIOS';
+    biosOverlay.id = 'nitroBIOS';
     biosOverlay.innerHTML = `
       <style>
         #nautilusBIOS {
@@ -113,7 +113,7 @@
           font-weight: bold;
         }
       </style>
-      <div class="bios-header">NautilusOS BIOS Setup Utility v1.0</div>
+      <div class="bios-header">Nitro OS BIOS Setup Utility v1.0</div>
       
       <div style="display: flex; gap: 20px;">
         <div style="flex: 1;">
@@ -208,7 +208,7 @@
       <div class="bios-footer">
         <span><i class="fa fa-mouse-pointer"></i>
  Navigate | Enter Select | ESC Exit</span>
-        <span>NautilusOS BIOS ${new Date().toLocaleString()}</span>
+          <span>Nitro OS BIOS ${new Date().toLocaleString()}</span>
       </div>
     `;
 
@@ -244,15 +244,15 @@
 
   // Global BIOS functions
   window.toggleBiosSetting = function (setting) {
-    const key = 'nautilusOS_' + setting;
+    const key = 'nitroOS_' + setting;
     const current = localStorage.getItem(key) === 'true';
     localStorage.setItem(key, (!current).toString());
     location.reload();
   };
 
   window.biosResetAll = function () {
-    if (confirm('Are you sure you want to reset all NautilusOS settings? This cannot be undone.')) {
-      const keys = Object.keys(localStorage).filter(k => k.startsWith('nautilusOS_'));
+      if (confirm('Are you sure you want to reset all Nitro OS settings? This cannot be undone.')) {
+      const keys = Object.keys(localStorage).filter(k => k.startsWith('nitroOS_'));
       keys.forEach(k => localStorage.removeItem(k));
       alert('Settings reset. The system will now reload.');
       location.reload();
@@ -260,11 +260,11 @@
   };
 
   window.biosClearData = function () {
-    if (confirm('WARNING: This will delete ALL NautilusOS data including files, settings, and accounts. Continue?')) {
+    if (confirm('WARNING: This will delete ALL Nitro OS data including files, settings, and accounts. Continue?')) {
       if (confirm('Are you ABSOLUTELY sure? This cannot be undone!')) {
         localStorage.clear();
         sessionStorage.clear();
-        indexedDB.deleteDatabase('NautilusFS');
+        indexedDB.deleteDatabase('NitroFS');
         alert('All data cleared. The system will now reload.');
         location.reload();
       }
